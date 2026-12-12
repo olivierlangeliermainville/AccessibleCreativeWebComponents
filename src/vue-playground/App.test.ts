@@ -35,6 +35,14 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.click(screen.getByRole('button', { name: 'I' }))
     expect(screen.getByText('Aligned center, formatting bold + italic.')).toBeInTheDocument()
 
+    await user.click(screen.getByRole('button', { name: 'Open cart' }))
+    expect(screen.getByRole('dialog', { name: 'Your cart' })).toBeVisible()
+    expect(screen.getByText('The cart drawer is open.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Close cart' })).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(screen.getByText('The cart drawer is closed.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Open cart' })).toHaveFocus()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

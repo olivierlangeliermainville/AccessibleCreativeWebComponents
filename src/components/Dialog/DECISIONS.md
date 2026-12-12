@@ -1,0 +1,13 @@
+- Built on the native `<dialog>` and `showModal()`, supported in every current browser since 2022. The browser makes the rest of the page inert, puts the dialog in the top layer (no portal, no z-index), and fires `cancel` on Escape
+- Focus trap: the inert page is the trap. Tab cycles through the dialog and the browser's own UI (address bar), which is what users of native modals expect. No hand-rolled Tab loop
+- First focus is predictable everywhere: `data-autofocus` (or `autofocus`), else the first tabbable element, else the dialog itself with tabindex -1. For confirms, put `data-autofocus` on the safe button
+- Focus goes back to what had it before opening, else to the Trigger. Done by us, not left to the browser, because browsers differ
+- Scroll lock on `<html>` with `overflow: hidden`, plus the scrollbar's width as padding so nothing jumps. Counted, so stacked dialogs unlock with the last one
+- Escape goes through state (we preventDefault the native cancel and call onOpenChange), so a controlled dialog stays controlled. `closeOnEscape={false}` or preventDefault in `onCancel` keeps it open
+- Backdrop clicks close it, except for `role="alertdialog"` (an answer is required). Both pointerdown and click must land outside the box, so dragging a selection out of a field doesn't close it. `closeOnBackdropClick` overrides
+- A native close (a `<form method="dialog">`) is synced back to state through the `close` event. Known gap: a controlled parent that refuses that change is left out of sync
+- Children stay mounted while closed (a closed `<dialog>` is display: none and hidden from assistive tech). That keeps form state and lets CSS exit transitions run
+- Title (a heading, h2 by default) and Description wire up aria-labelledby and aria-describedby only when they're rendered. Development warning when the dialog has no name
+- Drawer is not a separate component: it's a Dialog styled to the side. See the showcase recipe, which animates with @starting-style and transition-behavior: allow-discrete only
+- Always modal. A non-modal floating panel is a different pattern (popover), not this component
+- Tests run on a small `<dialog>` stand-in in src/test/dialog.ts, because jsdom has none. Inertness and the top layer are the browser's job and aren't covered there

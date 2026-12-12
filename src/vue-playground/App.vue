@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion, Button, ToggleButton, Carousel, Disclosure, Tabs, ToggleGroup } from '../vue'
+import { Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Tabs, ToggleGroup } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -29,6 +29,7 @@ const section = ref('overview')
 const details = ref(false)
 const align = ref<string | null>('left')
 const formatting = ref<string[]>(['bold'])
+const cartOpen = ref(false)
 </script>
 
 <template>
@@ -150,6 +151,27 @@ const formatting = ref<string[]>(['bold'])
                     <Carousel.Next class="rounded bg-white/10 px-3 py-1">→</Carousel.Next>
                 </div>
             </Carousel>
+        </section>
+
+        <section aria-labelledby="dialog-title">
+            <h2 id="dialog-title" class="text-xl font-semibold">Dialog</h2>
+            <p class="mt-1 text-neutral-400">The cart drawer is {{ cartOpen ? 'open' : 'closed' }}.</p>
+            <Dialog v-model:open="cartOpen">
+                <Dialog.Trigger class="mt-4 cursor-pointer rounded-md bg-white/10 px-4 py-2">Open cart</Dialog.Trigger>
+                <Dialog.Content
+                    class="my-0 ms-auto me-0 h-dvh max-h-none w-96 max-w-[85vw] bg-neutral-900 p-6 text-neutral-100 backdrop:bg-black/60"
+                >
+                    <div class="flex items-start justify-between">
+                        <Dialog.Title class="text-lg font-semibold">Your cart</Dialog.Title>
+                        <Dialog.Close aria-label="Close cart" class="cursor-pointer rounded px-2 text-xl">✕</Dialog.Close>
+                    </div>
+                    <Dialog.Description class="mt-1 text-sm text-neutral-400">2 items</Dialog.Description>
+                    <ul class="mt-4 space-y-3 text-neutral-300">
+                        <li>Ceramic mug × 2</li>
+                        <li>Linen tote</li>
+                    </ul>
+                </Dialog.Content>
+            </Dialog>
         </section>
 
         <section aria-labelledby="disclosure-title">

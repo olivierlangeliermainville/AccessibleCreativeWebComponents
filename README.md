@@ -3,8 +3,8 @@
 Accessible, headless components for React and Vue. One package, two entry points:
 
 ```ts
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Disclosure, Tabs } from '@olilm/components'     // React 18+
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Disclosure, Tabs } from '@olilm/components/vue' // Vue 3.5+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Tabs } from '@olilm/components'     // React 18+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Tabs } from '@olilm/components/vue' // Vue 3.5+
 ```
 
 React and Vue are both optional peer dependencies, so you only install the one you use.
@@ -47,6 +47,8 @@ const bold = ref(false)
 | `<ToggleButton pressed onPressedChange>`              | `<ToggleButton v-model:pressed>` (or `default-pressed` uncontrolled) |
 | `<Tabs value onValueChange>`                          | `<Tabs v-model:value>` (or `default-value` uncontrolled)             |
 | `<ToggleGroup type value onValueChange>`              | `<ToggleGroup type v-model:value>` (or `default-value` uncontrolled) |
+| `<Dialog open onOpenChange>`                          | `<Dialog v-model:open>` (or `default-open` uncontrolled)             |
+| `onCancel` on `Dialog.Content` (Escape)               | `@cancel`; `preventDefault()` in either keeps it open                |
 | `<Disclosure open onOpenChange>`                      | `<Disclosure v-model:open>` (or `default-open` uncontrolled)         |
 | `<Disclosure.Trigger>{({ open }) => …}</…>`           | `#default="{ open }"` on `Disclosure.Trigger` or `Disclosure`       |
 | `children` as a function on `Button`, `ToggleButton`  | default scoped slot: `#default="{ disabled, loading, pressed }"`     |
