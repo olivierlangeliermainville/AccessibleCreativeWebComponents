@@ -9,4 +9,14 @@
 - Items with href render as <a role="menuitem">, for navigation
 - CheckboxItem: role=menuitemcheckbox with aria-checked, controlled or uncontrolled, plus data-checked and the state for a check mark. Closes like any item by default
 - Content stays mounted and `hidden` while closed, like the other components, and renders on the server
-- No positioning: the Menu root renders a <div> to be `relative`, and Content is yours to place. No submenus or radio items yet
+- No positioning: the Menu root renders a <div> to be `relative`, and Content is yours to place
+- RadioGroup / RadioItem: role=group (name it when there's more than one group) holding role=menuitemradio items with aria-checked. value/defaultValue/onValueChange (Vue: v-model:value). Radio items close the menu like any item and stay in the menu's arrow order
+- Submenus: Menu.Sub holds the state and renders a role="none" <div> to position against; Menu.SubTrigger is a role="menuitem" with aria-haspopup="menu" and aria-expanded; the submenu is another Menu.Content, named by its trigger
+- A submenu opens with Right Arrow (Left in right-to-left pages), Enter, Space or a click, focusing its first item; pointing at the trigger opens it without moving focus. Left Arrow (Right in RTL) or Escape closes it and returns focus to its trigger, leaving the parent open
+- Choosing an item anywhere, or Tab, closes every menu, and focus returns to the top trigger. Moving to another item of the parent menu (arrows or pointer) closes an open submenu. Closing a parent closes its submenus, so they never reopen already open
+- Each menu handles only its own items' keys (isOwnEvent), so a submenu's arrows and typeahead never reach the parent. The submenu lives inside the parent's content in the DOM, so one outside-press listener covers the whole tree
+- No "safe triangle" for diagonal pointer moves into a submenu: put the submenu right next to its trigger
+- Menubar: role="menubar" holding Menu components, whose triggers become role="menuitem" items (the Menu's <div> gets role="none"). One tab stop (roving tabindex), Left/Right wrap along the bar, Home/End jump. Down/Up, Enter and Space open a menu
+- One menu of a bar is open at a time. With one open, Left/Right in it (or on the bar) open the neighbouring menu with focus on its first item; a submenu trigger takes Right first to open itself, and from inside a submenu, Right still moves along the bar. Pointing at another bar item while a menu is open switches to it
+- Escape on an open menu's trigger closes it too (useful after it was opened by pointing)
+- A menu that is already open and asked to open again (Down on its trigger) just moves focus into it

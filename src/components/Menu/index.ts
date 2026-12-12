@@ -1,4 +1,15 @@
-import MenuRoot, { MenuTrigger, MenuContent, MenuItem, MenuCheckboxItem, MenuSeparator } from './Menu'
+import MenuRoot, {
+    MenuTrigger,
+    MenuContent,
+    MenuItem,
+    MenuCheckboxItem,
+    MenuRadioGroup,
+    MenuRadioItem,
+    MenuSub,
+    MenuSubTrigger,
+    MenuSeparator,
+    Menubar,
+} from './Menu'
 
 // Dot notation: works in client components
 export const Menu = Object.assign(MenuRoot, {
@@ -6,9 +17,21 @@ export const Menu = Object.assign(MenuRoot, {
     Content: MenuContent,
     Item: MenuItem,
     CheckboxItem: MenuCheckboxItem,
+    RadioGroup: MenuRadioGroup,
+    RadioItem: MenuRadioItem,
+    Sub: MenuSub,
+    SubTrigger: MenuSubTrigger,
     Separator: MenuSeparator,
 })
 
 // Named exports: work everywhere, including server components
-export { MenuTrigger, MenuContent, MenuItem, MenuCheckboxItem, MenuSeparator }
-export type { MenuProps, MenuItemProps, MenuCheckboxItemProps, MenuSelectEvent } from './Menu'
+export { MenuTrigger, MenuContent, MenuItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuSub, MenuSubTrigger, MenuSeparator, Menubar }
+export type {
+    MenuProps,
+    MenuItemProps,
+    MenuCheckboxItemProps,
+    MenuRadioGroupProps,
+    MenuRadioItemProps,
+    MenuSubTriggerProps,
+    MenuSelectEvent,
+} from './Menu'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Menubar, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -37,6 +37,7 @@ const storage = ref(62)
 const wifi = ref(true)
 const speed = ref<string | null>('standard')
 const priceRange = ref([200, 800])
+const sortBy = ref('name')
 const dollars = (v: number) => `$${v}`
 const condiments = ref([true, false, false])
 const condimentNames = ['Lettuce', 'Tomato', 'Mustard']
@@ -241,6 +242,34 @@ const setAllCondiments = (on: boolean) => (condiments.value = condiments.value.m
                     </Menu.CheckboxItem>
                 </Menu.Content>
             </Menu>
+        </section>
+
+        <section aria-labelledby="menubar-title">
+            <h2 id="menubar-title" class="text-xl font-semibold">Menubar</h2>
+            <Menubar aria-label="Editor" class="mt-4 flex gap-1 rounded-lg bg-neutral-900 p-1">
+                <Menu class="relative">
+                    <Menu.Trigger class="cursor-pointer rounded px-3 py-1.5">File</Menu.Trigger>
+                    <Menu.Content class="absolute top-full left-0 z-10 mt-2 min-w-44 rounded-lg bg-neutral-900 p-1 shadow-xl">
+                        <Menu.Item class="rounded px-3 py-1.5 focus:bg-white/10" @select="lastAction = 'New'">New</Menu.Item>
+                        <Menu.Sub class="relative">
+                            <Menu.SubTrigger class="rounded px-3 py-1.5 focus:bg-white/10">Share</Menu.SubTrigger>
+                            <Menu.Content class="absolute top-0 left-full z-20 ms-1 min-w-40 rounded-lg bg-neutral-900 p-1 shadow-xl">
+                                <Menu.Item class="rounded px-3 py-1.5 focus:bg-white/10" @select="lastAction = 'Email'">Email</Menu.Item>
+                            </Menu.Content>
+                        </Menu.Sub>
+                    </Menu.Content>
+                </Menu>
+                <Menu class="relative">
+                    <Menu.Trigger class="cursor-pointer rounded px-3 py-1.5">View</Menu.Trigger>
+                    <Menu.Content class="absolute top-full left-0 z-10 mt-2 min-w-44 rounded-lg bg-neutral-900 p-1 shadow-xl">
+                        <Menu.RadioGroup v-model:value="sortBy" aria-label="Sort by">
+                            <Menu.RadioItem value="name" class="rounded px-3 py-1.5 focus:bg-white/10">Sort by name</Menu.RadioItem>
+                            <Menu.RadioItem value="date" class="rounded px-3 py-1.5 focus:bg-white/10">Sort by date</Menu.RadioItem>
+                        </Menu.RadioGroup>
+                    </Menu.Content>
+                </Menu>
+            </Menubar>
+            <p class="mt-1 text-neutral-400">Sorted by {{ sortBy }}.</p>
         </section>
 
         <section aria-labelledby="tooltip-title">
