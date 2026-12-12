@@ -68,14 +68,6 @@ function CheckDemo() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Landmarks showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    Landmarks are plain HTML (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,{' '}
-                    <code>&lt;footer&gt;</code>): screen reader users jump between them like chapters. This library adds a skip
-                    link and a check for the common mistakes.
-                </p>
-            </header>
 
             <Demo
                 title="1. SkipLink"

@@ -35,13 +35,6 @@ function Tip({ label, tip, kind, children }: { label?: string; tip: string; kind
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Tooltip showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    Short, non-interactive hints that meet WCAG 1.4.13: you can move the pointer onto them, they stay until you
-                    leave, and Escape hides them without moving focus.
-                </p>
-            </header>
 
             <Demo
                 title="1. Description"

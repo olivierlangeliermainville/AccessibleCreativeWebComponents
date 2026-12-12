@@ -25,13 +25,6 @@ const trail = [
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Breadcrumb showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    A labelled nav landmark around an ordered list. Screen readers hear “Breadcrumb, navigation, list, 4 items”
-                    and the last one as “current page”. Separators are drawn but never read.
-                </p>
-            </header>
 
             <Demo
                 title="1. Slash separators"

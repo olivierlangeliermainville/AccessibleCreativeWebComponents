@@ -65,12 +65,6 @@ function FormattingDemo() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">ToggleGroup showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    A row of ToggleButtons that Tab reaches once. Arrow keys move focus, Space or Enter presses. Home and End jump to the ends.
-                </p>
-            </header>
 
             <Demo
                 title="1. Single, never empty"

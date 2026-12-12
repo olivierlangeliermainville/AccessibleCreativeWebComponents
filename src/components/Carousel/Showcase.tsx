@@ -30,13 +30,6 @@ export function Showcase() {
     return (
         <div>
             <div className="space-y-20">
-                <header>
-                    <h1 className="text-3xl font-bold">Carousel showcase</h1>
-                    <p className="mt-2 text-neutral-400">
-                        Every demo below is one <code>&lt;Carousel&gt;</code> with different props. Try dragging, tabbing,
-                        hovering and scrolling.
-                    </p>
-                </header>
 
                 <Demo
                     title="1. Default mode"

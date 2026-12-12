@@ -52,12 +52,6 @@ function ControlledDemo() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Disclosure showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    One button that shows and hides one panel. For a group, use Accordion.
-                </p>
-            </header>
 
             <Demo
                 title="1. Basic"

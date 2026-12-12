@@ -119,13 +119,6 @@ function DrawerDemo() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Dialog showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    A native <code>&lt;dialog&gt;</code> opened with showModal(): the rest of the page is inert, focus moves in and
-                    comes back to the trigger, the page stops scrolling, and Escape closes it.
-                </p>
-            </header>
 
             <Demo
                 title="1. Dialog"

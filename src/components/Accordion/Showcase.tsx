@@ -32,12 +32,6 @@ function Items() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Accordion showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    Each demo is one <code>&lt;Accordion&gt;</code> with different props. Try the arrow keys, Home and End.
-                </p>
-            </header>
 
             <Demo
                 title="1. Single"

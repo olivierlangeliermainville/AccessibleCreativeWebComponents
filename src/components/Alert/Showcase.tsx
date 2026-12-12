@@ -67,13 +67,6 @@ function StatusDemo() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Alert showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    Messages that screen readers read out when they appear or change, without moving focus. Turn on a screen
-                    reader to hear the difference; on screen they are just text.
-                </p>
-            </header>
 
             <Demo
                 title="1. Form error (assertive)"

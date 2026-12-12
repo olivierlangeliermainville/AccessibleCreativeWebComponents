@@ -75,13 +75,6 @@ function FilterDemo() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Popover showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    A non-modal dialog that opens on click: for content with fields or buttons, which a tooltip can't hold. The page
-                    stays usable; Escape, a press outside or tabbing out closes it.
-                </p>
-            </header>
 
             <Demo
                 title="1. Share"

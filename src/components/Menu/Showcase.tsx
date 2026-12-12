@@ -225,14 +225,6 @@ function MenubarDemo() {
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Menu showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    A menu button. Arrow Down or Up on the trigger opens it; in the menu, arrows move, letters jump (type
-                    “d” twice, or “dow”), Enter chooses, Escape and Tab close, and so does a click anywhere else.
-                </p>
-            </header>
-
             <Demo
                 title="1. Actions"
                 description="Disabled items stay reachable with the arrows, so users can find them. textValue keeps typeahead working next to the shortcut hints. Choosing returns focus to the trigger."

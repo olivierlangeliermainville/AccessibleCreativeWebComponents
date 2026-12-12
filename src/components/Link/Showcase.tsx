@@ -21,13 +21,6 @@ const link =
 export function Showcase() {
     return (
         <div className="space-y-20">
-            <header>
-                <h1 className="text-3xl font-bold">Link showcase</h1>
-                <p className="mt-2 text-neutral-400">
-                    Always a real <code>&lt;a&gt;</code>: middle-click, “copy link” and the screen reader links list keep working.
-                    For actions, use a Button.
-                </p>
-            </header>
 
             <Demo
                 title="1. Current page"
