@@ -1,0 +1,11 @@
+- Follows the WAI-ARIA Tabs pattern: `tablist`, `tab` buttons, `tabpanel`s linked both ways with `aria-controls` and `aria-labelledby`
+- Compound components (Tabs.List, Tabs.Tab, Tabs.Panel) tied together by a `value` string, like Accordion. Ids are built from it
+- Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`). preventDefault in a Tab's onClick keeps the current tab
+- No `defaultValue`: the first enabled tab is chosen after mount. On the server nothing is chosen yet, so every tab stays tabbable and every panel is hidden. Pass `defaultValue` to render the right panel on the server
+- Roving tabindex: only the chosen tab is in the tab order. Arrow keys wrap, Home and End jump, disabled tabs are skipped
+- `activation="automatic"` (default) chooses on arrow keys, by clicking the tab, so onClick runs the same for mouse and keyboard. `"manual"` only moves focus, for slow panels
+- `orientation="vertical"` swaps Left/Right for Up/Down and sets `aria-orientation`. Left and Right flip in right-to-left pages
+- Panels get `tabIndex={0}` so a panel with no focusable content can still be reached. Pass `tabIndex={-1}` to opt out
+- Hidden panels stay mounted with `hidden`, so form input, scroll and video state survive switching. No lazy mount for now
+- Nested tabs work: keys only act on tabs whose closest tablist is this one
+- No delete-on-Delete or reorderable tabs: those are app-specific

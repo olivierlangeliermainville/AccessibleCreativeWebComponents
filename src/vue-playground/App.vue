@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion, Button, ToggleButton, Carousel } from '../vue'
+import { Accordion, Button, ToggleButton, Carousel, Tabs } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -19,6 +19,13 @@ const bold = ref(false)
 
 const slides = ['#f97316', '#eab308', '#22c55e', '#06b6d4', '#6366f1', '#d946ef', '#f43f5e']
 const activeSlide = ref(0)
+
+const sections = [
+    { value: 'overview', label: 'Overview', content: 'One panel at a time. Hidden panels stay in the page, so their state is kept.' },
+    { value: 'keyboard', label: 'Keyboard', content: 'Arrow keys move between tabs, Home and End jump to the ends, Tab goes into the panel.' },
+    { value: 'soon', label: 'Coming soon', content: 'Disabled, so arrow keys skip it.', disabled: true },
+]
+const section = ref('overview')
 </script>
 
 <template>
@@ -108,6 +115,32 @@ const activeSlide = ref(0)
                     <Carousel.Next class="rounded bg-white/10 px-3 py-1">→</Carousel.Next>
                 </div>
             </Carousel>
+        </section>
+
+        <section aria-labelledby="tabs-title">
+            <h2 id="tabs-title" class="text-xl font-semibold">Tabs</h2>
+            <p class="mt-1 text-neutral-400">Current tab: {{ section }}</p>
+            <Tabs v-model:value="section" class="mt-4">
+                <Tabs.List aria-label="About tabs" class="flex gap-1">
+                    <Tabs.Tab
+                        v-for="item in sections"
+                        :key="item.value"
+                        :value="item.value"
+                        :disabled="item.disabled"
+                        class="cursor-pointer rounded-t px-4 py-2 text-neutral-400 aria-selected:bg-white/10 aria-selected:text-white disabled:opacity-40"
+                    >
+                        {{ item.label }}
+                    </Tabs.Tab>
+                </Tabs.List>
+                <Tabs.Panel
+                    v-for="item in sections"
+                    :key="item.value"
+                    :value="item.value"
+                    class="rounded-b rounded-tr bg-white/10 p-4 text-neutral-300"
+                >
+                    <p>{{ item.content }}</p>
+                </Tabs.Panel>
+            </Tabs>
         </section>
     </main>
 </template>

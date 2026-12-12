@@ -8,4 +8,5 @@
 - Watcher sources are primitives (interval, speed, durations), so a new but equal `:auto-play="{…}"` object from the parent restarts nothing
 - A slide redraws itself in `onUpdated`: Vue writes the resting transform back on every re-render, which would otherwise jump a moving slide
 - The Carousel counts slides from its slot before the Track mounts (for the server and the first render), then the Track reports the count. Counting skips the carousel's own controls, whose scoped slots need props
+- Tabs uses `v-model:value` (like `v-model:pressed`), and shares its keyboard code with React from `src/components/Tabs/keyboard.ts`
 - Known limitation: same as React. Slides must be the same width and direct children of Carousel.Track

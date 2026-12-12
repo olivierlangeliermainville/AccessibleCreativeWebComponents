@@ -31,6 +31,10 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.click(screen.getByRole('button', { name: 'Next slide' }))
     expect(screen.getByText(/Showing slide 2/)).toBeInTheDocument()
 
+    await user.click(screen.getByRole('tab', { name: 'Keyboard' }))
+    expect(screen.getByText('Current tab: keyboard')).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Coming soon' })).toBeDisabled()
+
     expect(warn).not.toHaveBeenCalled()
     expect((await axe(container)).violations).toHaveLength(0)
     warn.mockRestore()
