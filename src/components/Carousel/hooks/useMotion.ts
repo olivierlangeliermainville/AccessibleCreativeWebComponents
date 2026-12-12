@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { SETTLE } from '../defaults'
-import { clamp } from '../helpers'
+import { clamp, useIsomorphicLayoutEffect } from '../helpers'
 import type { DrawSlide } from '../internal'
 
 type MotionOptions = {
@@ -32,7 +32,7 @@ export function useMotion({ infinite, maxPosition, duration, reduced, setSettled
 
     // paint() only reads refs, so a copy held by an old animation loop is never stale
     const viewRef = useRef({ infinite, maxPosition, onFrame })
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         viewRef.current = { infinite, maxPosition, onFrame }
     })
 
@@ -45,7 +45,7 @@ export function useMotion({ infinite, maxPosition, duration, reduced, setSettled
     }, [])
 
     // After every render (child effects run first, so the slides are registered): put each slide in place
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         paint(true)
     })
 

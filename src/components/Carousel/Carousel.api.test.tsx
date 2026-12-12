@@ -400,6 +400,44 @@ describe('pausing', () => {
     })
 })
 
+describe('reduced motion', () => {
+    const onlyWholeSlides = () => frames.every((frame) => Number.isInteger(frame.position))
+
+    it('keeps step autoplay running, jumping instead of sliding', async () => {
+        renderCarousel({ reducedMotion: true, autoPlay: { interval: 1000 } })
+        await advance(1100)
+        expect(state.activeIndex).toBe(1)
+        await advance(1300)
+        expect(state.activeIndex).toBe(2)
+        expect(onlyWholeSlides()).toBe(true)
+    })
+
+    it('turns glide autoplay into steps every interval', async () => {
+        renderCarousel({ reducedMotion: true, autoPlay: { speed: 1, interval: 1000 } })
+        await advance(500)
+        expect(state.activeIndex).toBe(0)
+        await advance(600)
+        expect(state.activeIndex).toBe(1)
+        expect(onlyWholeSlides()).toBe(true)
+    })
+
+    it('picks autoplay back up with motion when switched off', async () => {
+        const { rerender } = renderCarousel({ reducedMotion: true, autoPlay: { interval: 1000 } })
+        rerender(
+            <Carousel aria-label="Test" type="infinite" reducedMotion={false} autoPlay={{ interval: 1000 }}>
+                <Carousel.Track>
+                    {Array.from({ length: 6 }, (_, i) => <Carousel.Slide key={i}>Slide {i + 1}</Carousel.Slide>)}
+                </Carousel.Track>
+                <Probe />
+            </Carousel>
+        )
+        await advance(1100)
+        expect(onlyWholeSlides()).toBe(false) // mid-spring frames
+        await advance(1000)
+        expect(state.activeIndex).toBe(1)
+    })
+})
+
 describe('the parts', () => {
     it('Carousel.PlayPause renders nothing without autoplay', () => {
         renderCarousel({})

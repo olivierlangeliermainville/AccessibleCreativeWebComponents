@@ -1,6 +1,6 @@
 "use client"
-import { useContext, useLayoutEffect, useRef } from 'react'
-import { mod } from './helpers'
+import { useContext, useRef } from 'react'
+import { mod, useIsomorphicLayoutEffect } from './helpers'
 import { useCarousel, SlideContext } from './context'
 
 export function CarouselSlide({ children, style, ...props }: React.ComponentPropsWithoutRef<'div'>) {
@@ -22,10 +22,10 @@ export function CarouselSlide({ children, style, ...props }: React.ComponentProp
 
     // The draw function is registered once, so it reads the latest values from here
     const latestRef = useRef({ wrapOffset, toTransform, ringIndex, visibleCount })
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         latestRef.current = { wrapOffset, toTransform, ringIndex, visibleCount }
     })
-    useLayoutEffect(
+    useIsomorphicLayoutEffect(
         () =>
             registerSlide((drawnPosition, force) => {
                 const element = slideRef.current

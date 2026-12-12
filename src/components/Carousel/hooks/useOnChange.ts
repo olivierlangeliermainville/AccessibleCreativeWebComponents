@@ -1,9 +1,10 @@
-import { useRef, useLayoutEffect, useEffect } from "react"
+import { useRef, useEffect } from "react"
+import { useIsomorphicLayoutEffect } from '../helpers'
 
 // hooks/useOnChange.ts
 export function useOnChange<T>(value: T, callback?: (value: T) => void) {
     const callbackRef = useRef(callback)
-    useLayoutEffect(() => { callbackRef.current = callback })
+    useIsomorphicLayoutEffect(() => { callbackRef.current = callback })
 
     const previousRef = useRef(value)
     useEffect(() => {

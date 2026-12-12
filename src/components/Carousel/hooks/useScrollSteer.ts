@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { useIsomorphicLayoutEffect } from '../helpers'
 import type { Direction } from '../types'
 
 const THRESHOLD = 10 // px of scrolling that counts: smaller movements are ignored
@@ -8,7 +9,7 @@ const THRESHOLD = 10 // px of scrolling that counts: smaller movements are ignor
 // scroll adds no scroll listener to the page.
 export function useScrollSteer(enabled: boolean, inverse: boolean, onTurn: (direction: Direction) => void) {
     const onTurnRef = useRef(onTurn)
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         onTurnRef.current = onTurn
     })
 

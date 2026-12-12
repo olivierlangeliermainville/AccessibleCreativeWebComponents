@@ -6,7 +6,7 @@ import { useCarousel } from './context'
 // aria-disabled, not disabled: a disabled button drops focus when it reaches an end
 function CarouselButton({ sign, onClick, ...props }: ButtonProps & { sign: Sign }) {
     const { step, canPrev, canNext, labels } = useCarousel()
-    const isEnabled = sign === 1 ? canNext : canPrev
+    const isEnabled = sign === 1 ? canNext : canPrev 
     return (
         <button
             aria-label={sign === 1 ? labels.next : labels.prev}

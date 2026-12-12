@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { useIsomorphicLayoutEffect } from './helpers'
 import { useCarousel } from './context'
 import type { MotionFrame } from './types'
 
@@ -29,7 +30,7 @@ export function useCarouselFrame(callback: (frame: MotionFrame) => void) {
     const { subscribeFrame } = useCarousel()
 
     const callbackRef = useRef(callback)
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         callbackRef.current = callback
     })
 

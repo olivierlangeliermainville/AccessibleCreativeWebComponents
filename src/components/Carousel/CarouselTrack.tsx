@@ -1,6 +1,6 @@
 "use client"
-import { Children, isValidElement, useLayoutEffect, useRef } from 'react'
-import { mod } from './helpers'
+import { useRef } from 'react'
+import { mod, toSlideElements, useIsomorphicLayoutEffect } from './helpers'
 import { useCarousel, SlideContext } from './context'
 
 export function CarouselTrack({ children, style, ...props }: React.ComponentPropsWithoutRef<'div'>) {
@@ -27,7 +27,7 @@ export function CarouselTrack({ children, style, ...props }: React.ComponentProp
 
     // --- Ring of slides -------------------------------------------------------------
 
-    const slideElements = Children.toArray(children).filter(isValidElement)
+    const slideElements = toSlideElements(children)
     const slideCount = slideElements.length
     const infinite = type === 'infinite' && slideCount > 1
 
@@ -50,13 +50,13 @@ export function CarouselTrack({ children, style, ...props }: React.ComponentProp
     const seam = infinite ? mod(Math.floor(settledPosition / blockSize) * blockSize, ringSize) : 0
     const domOrder = [...ring.slice(seam), ...ring.slice(0, seam)]
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         setSlideCount(slideCount)
     }, [slideCount, setSlideCount])
 
     // --- Measure how many whole slides fit ------------------------------------------
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         const track = trackRef.current
         if (!track) return
 
@@ -69,6 +69,7 @@ export function CarouselTrack({ children, style, ...props }: React.ComponentProp
         }
 
         measure()
+        if (typeof ResizeObserver === 'undefined') return
         const observer = new ResizeObserver(measure)
         observer.observe(track)
         const firstSlide = track.querySelector('[data-carousel-slide]')
@@ -174,12 +175,12 @@ export function CarouselTrack({ children, style, ...props }: React.ComponentProp
     }
 
     // The window listeners call the latest handlers, which see the latest context values
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         handlersRef.current = { move: onPointerMove, end: onPointerEnd }
     })
 
     // Unmounting mid-drag must not leave listeners on window
-    useLayoutEffect(() => () => removeWindowListenersRef.current?.(), [])
+    useIsomorphicLayoutEffect(() => () => removeWindowListenersRef.current?.(), [])
 
     const dragProps = draggable
         ? {

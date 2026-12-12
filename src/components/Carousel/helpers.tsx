@@ -1,4 +1,12 @@
-import { useSyncExternalStore } from 'react'
+import { Children, isValidElement, useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
+
+// useLayoutEffect in the browser, useEffect on the server. Layout effects never run on the server
+// and React 18 warns about them there. The choice is fixed per environment, so the hook order
+// never changes between renders.
+export const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect
+
+// The slides inside a Track: its element children (text, null and false are skipped)
+export const toSlideElements = (children: React.ReactNode) => Children.toArray(children).filter(isValidElement)
 
 // Hidden visually, still read by screen readers
 export const visuallyHidden: React.CSSProperties = {

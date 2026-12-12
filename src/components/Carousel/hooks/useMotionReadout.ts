@@ -1,4 +1,5 @@
-import {useRef, useLayoutEffect, useEffect, useCallback} from 'react'
+import {useRef, useEffect, useCallback} from 'react'
+import { useIsomorphicLayoutEffect } from '../helpers'
 import { type MotionFrame } from '../types'
 
 // hooks/useMotionReadout.ts
@@ -9,7 +10,7 @@ export function useMotionReadout(sectionRef: { current: HTMLElement | null }, cs
     const idleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
     const cssVariablesRef = useRef(cssVariables)
-    useLayoutEffect(() => { cssVariablesRef.current = cssVariables })
+    useIsomorphicLayoutEffect(() => { cssVariablesRef.current = cssVariables })
     useEffect(() => () => clearTimeout(idleTimerRef.current), [])
 
     const publish = useCallback((frame: MotionFrame) => {

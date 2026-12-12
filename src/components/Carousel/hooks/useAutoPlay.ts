@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { useIsomorphicLayoutEffect } from '../helpers'
 import type { Sign } from '../internal'
 import type { ResolvedAutoPlay } from '../options'
 import type { Motion } from './useMotion'
@@ -25,7 +26,7 @@ export function useAutoPlay({ motion, settings, running, canRun, direction, sett
     const goByRef = useRef(goBy)
     const directionRef = useRef(direction)
     const easeRef = useRef(settings.ease)
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         goByRef.current = goBy
         directionRef.current = direction
         easeRef.current = settings.ease

@@ -1,9 +1,9 @@
 "use client"
-import { useRef, useState } from 'react'
+import { Children, isValidElement, useRef, useState } from 'react'
 import type { CarouselProps, Direction } from './types'
 import { toDirection, toSign, type Sign } from './internal'
 import { defaultLabels } from './defaults'
-import { visuallyHidden, useSystemReducedMotion, mod } from './helpers'
+import { visuallyHidden, useSystemReducedMotion, mod, toSlideElements } from './helpers'
 import { resolveAutoPlay, resolveDrag } from './options'
 import { CarouselContext } from './context'
 import { useMotion } from './hooks/useMotion'
@@ -18,6 +18,18 @@ import { CarouselTrack } from './CarouselTrack'
 import { CarouselSlide } from './CarouselSlide'
 import { CarouselPrev, CarouselNext, CarouselPlayPause } from './CarouselControls'
 import { CarouselDots } from './CarouselDots'
+
+
+function countSlides(children: React.ReactNode): number {
+    for (const child of Children.toArray(children)) {
+        if (!isValidElement<{ children?: React.ReactNode }>(child)) continue
+        if (child.type === CarouselTrack) return toSlideElements(child.props.children).length
+        if (child.type === Carousel) continue // a nested carousel's Track is not ours
+        const count = countSlides(child.props.children)
+        if (count > 0) return count
+    }
+    return 0
+}
 
 export function Carousel({
     children,
@@ -46,7 +58,7 @@ export function Carousel({
     // State holds what changes rarely and what React renders from. The drawn position changes
     // every frame, so it lives in a ref inside useMotion and is written to the DOM by paint().
     const [settled, setSettled] = useState(0)           // slide we are on or heading to
-    const [slideCount, setSlideCount] = useState(0)
+    const [slideCount, setSlideCount] = useState(() => countSlides(children)) // Track keeps it up to date
     const [visibleCount, setVisibleCount] = useState(1) // whole slides that fit in the track
     const [dragging, setDragging] = useState(false)
     const [hasMoved, setHasMoved] = useState(false)     // false until the first move: nothing is announced on load
@@ -84,16 +96,20 @@ export function Carousel({
     // canRun:      ...and nobody is dragging (a drag takes over instantly)
     // autoPlaying: ...and the user hasn't paused it (button or keyboard focus)
     // running:     ...and not held by hover or by being scrolled out of view (glide mode eases into these)
-    const autoPlayOn = autoPlaySettings.enabled && infinite && !reduced
+    const autoPlayOn = autoPlaySettings.enabled && infinite
     const canRun = autoPlayOn && !dragging
     const autoPlaying = canRun && playing
     const running = autoPlaying && !hovered && onScreen
+
+    // Reduced motion keeps autoplay but never glides: it steps every `interval`, and each step
+    // jumps because the spring is skipped (see useMotion)
+    const autoPlayMode = reduced ? { ...autoPlaySettings, speed: undefined } : autoPlaySettings
 
     useScrollSteer(autoPlayOn && steer.scroll, steer.scrollInverse, setDirection)
 
     const { glideVelocityRef, afterReleaseRef } = useAutoPlay({
         motion,
-        settings: autoPlaySettings,
+        settings: autoPlayMode,
         running,
         canRun,
         direction: toSign(direction),
@@ -111,7 +127,7 @@ export function Carousel({
         setDragging,
         onTurn: autoPlayOn && steer.drag ? setDirection : undefined,
         glide: {
-            handoff: !!autoPlaySettings.speed && autoPlayOn && playing,
+            handoff: !!autoPlayMode.speed && autoPlayOn && playing,
             velocityRef: glideVelocityRef,
             afterReleaseRef,
             setHovered,
@@ -211,6 +227,8 @@ export function Carousel({
 // The parts hang off the component, so <Carousel.Track> and friends work. They are attached here, next
 // to the root, so nothing depends on the folder's index having run first. This file exports only
 // components, which is what Fast Refresh needs: the hooks are in ./public, and the index has the lot.
+// Dot syntax only works from client code. A Server Component gets a client reference, not this
+// function, and reading Carousel.Track from it throws. The named exports below are for that case (see README).
 Carousel.Track = CarouselTrack
 Carousel.Slide = CarouselSlide
 Carousel.Prev = CarouselPrev

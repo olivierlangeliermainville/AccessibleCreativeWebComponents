@@ -12,6 +12,8 @@
 - Velocity comes from the last 100ms of pointer movement
 - Drag settings are grouped under one drag prop
 - Reduced motion follows the system setting, with a reducedMotion prop to override it
+- Reduced motion keeps autoplay, but every move jumps: step mode stays, glide mode becomes steps every interval
 - Known limitation: inert as a prop needs React 19
 - Known limitation: slides must be the same width and direct children of Carousel.Track
 - Known limitation: ids inside infinite carousel slides get duplicated
+- Every part is also a named export (CarouselTrack, CarouselSlide...), because dot syntax (Carousel.Track) breaks in React Server Components: the server only sees a client reference and can't read its properties. Docs for Next.js App Router use the named exports
