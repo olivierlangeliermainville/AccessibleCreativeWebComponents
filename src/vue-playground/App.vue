@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider, Combobox, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Menubar, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider, Combobox, TreeView, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Menubar, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -39,6 +39,7 @@ const speed = ref<string | null>('standard')
 const priceRange = ref([200, 800])
 const sortBy = ref('name')
 const country = ref<string | null>(null)
+const chosenFile = ref<string | null>(null)
 const countries = ['Canada', 'Chile', 'France', 'México', 'Peru']
 const dollars = (v: number) => `$${v}`
 const condiments = ref([true, false, false])
@@ -385,6 +386,21 @@ const setAllCondiments = (on: boolean) => (condiments.value = condiments.value.m
                 <Combobox.Empty class="mt-1 text-sm text-amber-300">No country matches.</Combobox.Empty>
             </Combobox>
             <p class="mt-1 text-neutral-400">Country: {{ country ?? 'none' }}</p>
+        </section>
+
+        <section aria-labelledby="tree-title">
+            <h2 id="tree-title" class="text-xl font-semibold">TreeView</h2>
+            <TreeView v-model:selected="chosenFile" aria-label="Project files" class="mt-4 max-w-xs font-mono text-sm">
+                <TreeView.Item value="src" class="group outline-none">
+                    <TreeView.ItemLabel class="block rounded px-2 py-1 data-[focus-visible]:outline-2 data-[selected]:text-emerald-300">src</TreeView.ItemLabel>
+                    <TreeView.Group class="ps-4">
+                        <TreeView.Item value="index.ts" class="rounded px-2 py-1 outline-none focus-visible:outline-2 aria-selected:text-emerald-300">index.ts</TreeView.Item>
+                        <TreeView.Item value="app.vue" class="rounded px-2 py-1 outline-none focus-visible:outline-2 aria-selected:text-emerald-300">app.vue</TreeView.Item>
+                    </TreeView.Group>
+                </TreeView.Item>
+                <TreeView.Item value="package.json" class="rounded px-2 py-1 outline-none focus-visible:outline-2 aria-selected:text-emerald-300">package.json</TreeView.Item>
+            </TreeView>
+            <p class="mt-1 text-neutral-400">File: {{ chosenFile ?? 'none' }}</p>
         </section>
 
         <section aria-labelledby="disclosure-title">

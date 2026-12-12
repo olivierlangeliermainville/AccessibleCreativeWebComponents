@@ -93,6 +93,10 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.keyboard('{ArrowDown}{Enter}')
     expect(screen.getByText('Country: México')).toBeInTheDocument()
 
+    await user.click(screen.getByRole('treeitem', { name: 'src' }))
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}')
+    expect(screen.getByText('File: app.vue')).toBeInTheDocument()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

@@ -10,7 +10,7 @@ export const menuItems = (menu: HTMLElement) =>
     ownItems(menu, '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]', '[role="menu"]')
 
 // What typeahead matches against: data-text-value when given (items with icons), else the text
-const textOf = (item: HTMLElement) => (item.getAttribute('data-text-value') ?? item.textContent ?? '').trim().toLowerCase()
+export const textOf = (item: HTMLElement) => (item.getAttribute('data-text-value') ?? item.textContent ?? '').trim().toLowerCase()
 
 export function focusItem(menu: HTMLElement, where: FocusTarget) {
     if (where === 'none') return
@@ -23,7 +23,7 @@ export function focusItem(menu: HTMLElement, where: FocusTarget) {
  * Type to jump: letters typed within half a second build a search ("de" finds "Delete" before
  * "Download" when both start with d). Pressing the same letter again cycles through its matches.
  */
-export function createTypeahead(timeout = 500) {
+export function createTypeahead(timeout = 500, text: (item: HTMLElement) => string = textOf) {
     let buffer = ''
     let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -49,7 +49,7 @@ export function createTypeahead(timeout = 500) {
             // item may still match, so it's checked first
             const from = repeated ? start + 1 : Math.max(start, 0)
             const ordered = [...items.slice(from), ...items.slice(0, from)]
-            return ordered.find((item) => textOf(item).startsWith(search)) ?? null
+            return ordered.find((item) => text(item).startsWith(search)) ?? null
         },
     }
 }

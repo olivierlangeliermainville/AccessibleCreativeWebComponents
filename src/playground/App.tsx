@@ -20,6 +20,7 @@ import { Showcase as SwitchShowcase } from '../components/Switch/Showcase'
 import { Showcase as TabsShowcase } from '../components/Tabs/Showcase'
 import { Showcase as ToggleGroupShowcase } from '../components/ToggleGroup/Showcase'
 import { Showcase as TooltipShowcase } from '../components/Tooltip/Showcase'
+import { Showcase as TreeViewShowcase } from '../components/TreeView/Showcase'
 
 // Add a component here and it shows up in the nav
 const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
@@ -43,6 +44,7 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'tabs', name: 'Tabs', Showcase: TabsShowcase },
     { slug: 'toggle-group', name: 'ToggleGroup', Showcase: ToggleGroupShowcase },
     { slug: 'tooltip', name: 'Tooltip', Showcase: TooltipShowcase },
+    { slug: 'tree-view', name: 'Tree view', Showcase: TreeViewShowcase },
 ]
 
 function slugFromHash() {
