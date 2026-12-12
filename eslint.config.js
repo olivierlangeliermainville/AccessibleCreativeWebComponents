@@ -22,11 +22,6 @@ export default defineConfig([
     },
   },
   {
-    // Each style module exports a list of styles alongside the demo components it describes
-    files: ['src/playground/styles/**/*.tsx'],
-    rules: { 'react-refresh/only-export-components': 'off' },
-  },
-  {
     files: ['src/vue/**/*.ts', 'src/vue-playground/**/*.ts'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: {
