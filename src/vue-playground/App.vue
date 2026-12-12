@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -35,6 +35,7 @@ const lastAction = ref('nothing yet')
 const showGrid = ref(true)
 const storage = ref(62)
 const wifi = ref(true)
+const speed = ref<string | null>('standard')
 const condiments = ref([true, false, false])
 const condimentNames = ['Lettuce', 'Tomato', 'Mustard']
 const allCondiments = computed(() => groupChecked(condiments.value))
@@ -307,6 +308,17 @@ const setAllCondiments = (on: boolean) => (condiments.value = condiments.value.m
                     </label>
                 </div>
             </fieldset>
+        </section>
+
+        <section aria-labelledby="radio-title">
+            <h2 id="radio-title" class="text-xl font-semibold">RadioGroup</h2>
+            <RadioGroup v-model:value="speed" class="mt-4 space-y-1">
+                <RadioGroup.Label class="font-medium">Shipping speed</RadioGroup.Label>
+                <label class="flex items-center gap-2"><RadioGroup.Item value="standard" /> Standard</label>
+                <label class="flex items-center gap-2"><RadioGroup.Item value="express" /> Express</label>
+                <label class="flex items-center gap-2 text-neutral-500"><RadioGroup.Item value="overnight" disabled /> Overnight</label>
+            </RadioGroup>
+            <p class="mt-1 text-neutral-400">Shipping: {{ speed }}</p>
         </section>
 
         <section aria-labelledby="disclosure-title">
