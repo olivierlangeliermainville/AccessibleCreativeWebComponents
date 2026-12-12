@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import { Showcase as AccordionShowcase } from '../components/Accordion/Showcase'
 import { Showcase as AlertShowcase } from '../components/Alert/Showcase'
+import { Showcase as BreadcrumbShowcase } from '../components/Breadcrumb/Showcase'
 import { Showcase as ButtonShowcase } from '../components/Button/Showcase'
 import { Showcase as CarouselShowcase } from '../components/Carousel/Showcase'
 import { Showcase as DialogShowcase } from '../components/Dialog/Showcase'
@@ -16,6 +17,7 @@ import { Showcase as TooltipShowcase } from '../components/Tooltip/Showcase'
 const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'accordion', name: 'Accordion', Showcase: AccordionShowcase },
     { slug: 'alert', name: 'Alert', Showcase: AlertShowcase },
+    { slug: 'breadcrumb', name: 'Breadcrumb', Showcase: BreadcrumbShowcase },
     { slug: 'button', name: 'Button', Showcase: ButtonShowcase },
     { slug: 'carousel', name: 'Carousel', Showcase: CarouselShowcase },
     { slug: 'dialog', name: 'Dialog', Showcase: DialogShowcase },

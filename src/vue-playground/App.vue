@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Alert, announce, Accordion, Link, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -56,6 +56,15 @@ const showGrid = ref(true)
                 </button>
             </div>
             <Alert class="mt-3 text-sm text-red-400">{{ emailError }}</Alert>
+        </section>
+
+        <section aria-labelledby="breadcrumb-title">
+            <h2 id="breadcrumb-title" class="text-xl font-semibold">Breadcrumb</h2>
+            <Breadcrumb separator="/" list-class="mt-4 flex gap-2 text-sm [&>li]:flex [&>li]:gap-2">
+                <Breadcrumb.Item href="#" class="text-neutral-400 underline">Home</Breadcrumb.Item>
+                <Breadcrumb.Item href="#" class="text-neutral-400 underline">Work</Breadcrumb.Item>
+                <Breadcrumb.Item current>Brand refresh</Breadcrumb.Item>
+            </Breadcrumb>
         </section>
 
         <section aria-labelledby="link-title">

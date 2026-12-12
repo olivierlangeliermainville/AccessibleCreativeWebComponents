@@ -1,0 +1,7 @@
+- Follows the WAI-ARIA Breadcrumb pattern: a <nav> landmark named "Breadcrumb" (aria-label overrides it, for translation) around an <ol>, so screen readers announce the count and position
+- Items are Links: every Link prop works on Breadcrumb.Item (newTab, className…)
+- The current page gets aria-current="page". With href it stays a link, as in the WAI-ARIA example; without href it renders as text
+- Separators are real elements with aria-hidden="true", not CSS content: some screen readers read generated content aloud. Breadcrumb tells each item whether it's first, so no separator leads the list
+- Items must be direct children of Breadcrumb (arrays and v-for are fine), because that's how the first one is found
+- React: `separator` is any node. Vue: `separator` is text, or a `#separator` slot for icons
+- Class for the <ol> goes in listClassName (React) / list-class (Vue); className/class goes to the <nav>
