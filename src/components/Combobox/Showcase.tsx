@@ -42,7 +42,7 @@ function CountryDemo() {
                 </Combobox.Trigger>
                 <Combobox.Listbox className={listboxClass}>
                     {countries.map((name) => (
-                        <Combobox.Option key={name} value={name} className={optionClass} disabled={name === 'Iceland'}>
+                        <Combobox.Option key={name} value={name} textValue={name} className={optionClass} disabled={name === 'Iceland'}>
                             {({ selected }) => (
                                 <>
                                     {name}
