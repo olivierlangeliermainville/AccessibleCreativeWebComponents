@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion, Button, ToggleButton, Carousel, Disclosure, Tabs } from '../vue'
+import { Accordion, Button, ToggleButton, Carousel, Disclosure, Tabs, ToggleGroup } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -27,6 +27,8 @@ const sections = [
 ]
 const section = ref('overview')
 const details = ref(false)
+const align = ref<string | null>('left')
+const formatting = ref<string[]>(['bold'])
 </script>
 
 <template>
@@ -78,6 +80,38 @@ const details = ref(false)
                 </ToggleButton>
                 <span class="text-neutral-400">Bold is {{ bold ? 'on' : 'off' }}</span>
             </div>
+        </section>
+
+        <section aria-labelledby="toggle-group-title">
+            <h2 id="toggle-group-title" class="text-xl font-semibold">ToggleGroup</h2>
+            <div class="mt-4 flex flex-wrap items-center gap-4">
+                <ToggleGroup
+                    v-model:value="align"
+                    type="single"
+                    :allow-empty="false"
+                    aria-label="Text alignment"
+                    class="inline-flex gap-1 rounded-md border border-white/20 p-1"
+                >
+                    <ToggleGroup.Item
+                        v-for="option in ['left', 'center', 'right']"
+                        :key="option"
+                        :value="option"
+                        class="cursor-pointer rounded px-3 py-1.5 capitalize data-pressed:bg-white data-pressed:text-black"
+                    >
+                        {{ option }}
+                    </ToggleGroup.Item>
+                </ToggleGroup>
+                <ToggleGroup
+                    v-model:value="formatting"
+                    type="multiple"
+                    aria-label="Formatting"
+                    class="inline-flex gap-1 rounded-md border border-white/20 p-1"
+                >
+                    <ToggleGroup.Item value="bold" class="cursor-pointer rounded px-3 py-1.5 font-bold data-pressed:bg-white data-pressed:text-black">B</ToggleGroup.Item>
+                    <ToggleGroup.Item value="italic" class="cursor-pointer rounded px-3 py-1.5 italic data-pressed:bg-white data-pressed:text-black">I</ToggleGroup.Item>
+                </ToggleGroup>
+            </div>
+            <p class="mt-3 text-neutral-400">Aligned {{ align }}, formatting {{ formatting.join(' + ') || 'none' }}.</p>
         </section>
 
         <section aria-labelledby="carousel-title">

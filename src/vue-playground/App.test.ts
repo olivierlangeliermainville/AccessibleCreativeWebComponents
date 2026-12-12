@@ -31,6 +31,10 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.click(screen.getByRole('button', { name: 'Next slide' }))
     expect(screen.getByText(/Showing slide 2/)).toBeInTheDocument()
 
+    await user.click(screen.getByRole('button', { name: 'center' }))
+    await user.click(screen.getByRole('button', { name: 'I' }))
+    expect(screen.getByText('Aligned center, formatting bold + italic.')).toBeInTheDocument()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

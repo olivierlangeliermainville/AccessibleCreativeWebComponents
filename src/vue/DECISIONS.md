@@ -10,4 +10,6 @@
 - The Carousel counts slides from its slot before the Track mounts (for the server and the first render), then the Track reports the count. Counting skips the carousel's own controls, whose scoped slots need props
 - Tabs uses `v-model:value` (like `v-model:pressed`), and shares its keyboard code with React from `src/components/Tabs/keyboard.ts`
 - Disclosure uses `v-model:open`. Its root and trigger slots both get `{ open }`
+- ToggleGroup uses `v-model:value` (a string or null for single, an array for multiple). Items wait for the root to mount before picking the tab stop, because Vue mounts children first
+- Roving focus (Tabs, ToggleGroup) and ToggleGroup's value logic are shared with React from `src/components/Helpers/roving.ts` and `src/components/ToggleGroup/logic.ts`
 - Known limitation: same as React. Slides must be the same width and direct children of Carousel.Track

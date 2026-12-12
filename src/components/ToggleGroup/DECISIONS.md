@@ -1,0 +1,12 @@
+- Built on ToggleButton, so every item gets Button's behaviour for free: loading, focusableWhenDisabled, data-pressed, function className, and preventDefault in onClick to cancel
+- `role="group"` with `aria-pressed` items, in both modes. Name it with aria-label or aria-labelledby
+- `type` is required: `"single"` gives a string or null, `"multiple"` gives an array. TypeScript checks value and onValueChange against it
+- Single groups can be emptied by pressing the pressed item. `allowEmpty={false}` stops that, for things that always need a value (text alignment)
+- Multiple values are kept in the order they were pressed, not the order of the items
+- Roving tabindex: Tab reaches the group once. The tab stop is the last focused item, else the first pressed one, else the first enabled one. It moves off items that get disabled or removed
+- Arrow keys only move focus; Space or Enter presses. Arrowing through formatting buttons should never change the text by accident (WAI-ARIA toolbar guidance)
+- `loop` (default true) wraps at the ends. `orientation` picks Left/Right or Up/Down; Left and Right flip in right-to-left pages. No aria-orientation, because role="group" doesn't support it; data-orientation is there for styling
+- Natively disabled items are skipped; focusableWhenDisabled items stay reachable, so their reason can be read
+- `disabled` on the root disables every item
+- Before mount (server render) every item is tabbable, since the tab stop needs the DOM order
+- Not a toolbar: putting this inside a role="toolbar" with its own arrow keys would nest two roving focus groups
