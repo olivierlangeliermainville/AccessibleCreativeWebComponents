@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { computed, ref } from 'vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -35,6 +35,10 @@ const lastAction = ref('nothing yet')
 const showGrid = ref(true)
 const storage = ref(62)
 const wifi = ref(true)
+const condiments = ref([true, false, false])
+const condimentNames = ['Lettuce', 'Tomato', 'Mustard']
+const allCondiments = computed(() => groupChecked(condiments.value))
+const setAllCondiments = (on: boolean) => (condiments.value = condiments.value.map(() => on))
 </script>
 
 <template>
@@ -286,6 +290,23 @@ const wifi = ref(true)
                 </Switch>
             </div>
             <p class="mt-1 text-neutral-400">Wi-Fi is {{ wifi ? 'on' : 'off' }}.</p>
+        </section>
+
+        <section aria-labelledby="checkbox-title">
+            <h2 id="checkbox-title" class="text-xl font-semibold">Checkbox</h2>
+            <fieldset class="mt-4">
+                <legend>Condiments</legend>
+                <label class="mt-2 flex items-center gap-2">
+                    <Checkbox :checked="allCondiments" aria-controls="vue-condiments" @update:checked="setAllCondiments" />
+                    All condiments
+                </label>
+                <div id="vue-condiments" class="ps-6">
+                    <label v-for="(name, i) in condimentNames" :key="name" class="flex items-center gap-2">
+                        <Checkbox v-model:checked="condiments[i]" />
+                        {{ name }}
+                    </label>
+                </div>
+            </fieldset>
         </section>
 
         <section aria-labelledby="disclosure-title">

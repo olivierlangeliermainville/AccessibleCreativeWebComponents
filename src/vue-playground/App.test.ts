@@ -66,6 +66,12 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.click(screen.getByRole('switch', { name: 'Wi-Fi' }))
     expect(screen.getByText('Wi-Fi is off.')).toBeInTheDocument()
 
+    expect(screen.getByRole('checkbox', { name: 'All condiments' })).toBePartiallyChecked()
+    await user.click(screen.getByRole('checkbox', { name: 'All condiments' }))
+    expect(screen.getByRole('checkbox', { name: 'Mustard' })).toBeChecked()
+    await user.click(screen.getByRole('checkbox', { name: 'Tomato' }))
+    expect(screen.getByRole('checkbox', { name: 'All condiments' })).toBePartiallyChecked()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

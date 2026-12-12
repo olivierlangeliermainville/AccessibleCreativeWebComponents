@@ -5,6 +5,7 @@ import { Showcase as AlertShowcase } from '../components/Alert/Showcase'
 import { Showcase as BreadcrumbShowcase } from '../components/Breadcrumb/Showcase'
 import { Showcase as ButtonShowcase } from '../components/Button/Showcase'
 import { Showcase as CarouselShowcase } from '../components/Carousel/Showcase'
+import { Showcase as CheckboxShowcase } from '../components/Checkbox/Showcase'
 import { Showcase as DialogShowcase } from '../components/Dialog/Showcase'
 import { Showcase as DisclosureShowcase } from '../components/Disclosure/Showcase'
 import { Showcase as LandmarksShowcase } from '../components/Landmarks/Showcase'
@@ -24,6 +25,7 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'breadcrumb', name: 'Breadcrumb', Showcase: BreadcrumbShowcase },
     { slug: 'button', name: 'Button', Showcase: ButtonShowcase },
     { slug: 'carousel', name: 'Carousel', Showcase: CarouselShowcase },
+    { slug: 'checkbox', name: 'Checkbox', Showcase: CheckboxShowcase },
     { slug: 'dialog', name: 'Dialog', Showcase: DialogShowcase },
     { slug: 'disclosure', name: 'Disclosure', Showcase: DisclosureShowcase },
     { slug: 'landmarks', name: 'Landmarks', Showcase: LandmarksShowcase },
