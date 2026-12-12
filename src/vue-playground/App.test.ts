@@ -57,6 +57,8 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.keyboard('{Escape}')
     expect(screen.getByRole('button', { name: 'Share' })).toHaveFocus()
 
+    expect(screen.getByRole('link', { name: 'ARIA Authoring Practices (opens in a new tab)' })).toHaveAttribute('target', '_blank')
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

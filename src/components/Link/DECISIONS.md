@@ -1,0 +1,10 @@
+- Always a real <a href>. The WAI-ARIA link pattern (role="link" on another element) loses middle-click, "copy link", the status bar URL and the screen reader links list; it isn't offered
+- A link goes somewhere. Anything that does something on the page is a Button, even if it looks like a link
+- `current` sets aria-current ("page" for true, or "step", "location", "date", "time"), plus data-current for styling
+- `newTab` adds target="_blank", rel="noopener noreferrer", and visually hidden text after the label, so screen reader users know before they're moved (WCAG 3.2.5 advisory). `newTabLabel` translates it
+- `external` adds rel="external" and data-external, for an icon in CSS. It doesn't guess from the URL: that would differ between server and browser
+- Your own `rel` values are kept and merged
+- `disabled`: links have no disabled state. The href is removed so it can't be followed, role="link" and aria-disabled keep it announced as an unavailable link. Without href it's out of the tab order, like a disabled button
+- Development warning when the link has no accessible name (icon-only links)
+- forwardRef on React, for React 18. In Vue, a template ref gives `{ el }`
+- Style is yours, but keep links underlined (or otherwise not marked by color alone, WCAG 1.4.1)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Alert, announce, Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Link, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -56,6 +56,14 @@ const showGrid = ref(true)
                 </button>
             </div>
             <Alert class="mt-3 text-sm text-red-400">{{ emailError }}</Alert>
+        </section>
+
+        <section aria-labelledby="link-title">
+            <h2 id="link-title" class="text-xl font-semibold">Link</h2>
+            <p class="mt-4 text-neutral-300">
+                Built from the
+                <Link class="underline" href="https://www.w3.org/WAI/ARIA/apg/" new-tab external>ARIA Authoring Practices</Link>.
+            </p>
         </section>
 
         <section aria-labelledby="accordion-title">

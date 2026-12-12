@@ -5,6 +5,7 @@ import { Showcase as ButtonShowcase } from '../components/Button/Showcase'
 import { Showcase as CarouselShowcase } from '../components/Carousel/Showcase'
 import { Showcase as DialogShowcase } from '../components/Dialog/Showcase'
 import { Showcase as DisclosureShowcase } from '../components/Disclosure/Showcase'
+import { Showcase as LinkShowcase } from '../components/Link/Showcase'
 import { Showcase as MenuShowcase } from '../components/Menu/Showcase'
 import { Showcase as PopoverShowcase } from '../components/Popover/Showcase'
 import { Showcase as TabsShowcase } from '../components/Tabs/Showcase'
@@ -19,6 +20,7 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'carousel', name: 'Carousel', Showcase: CarouselShowcase },
     { slug: 'dialog', name: 'Dialog', Showcase: DialogShowcase },
     { slug: 'disclosure', name: 'Disclosure', Showcase: DisclosureShowcase },
+    { slug: 'link', name: 'Link', Showcase: LinkShowcase },
     { slug: 'menu', name: 'Menu', Showcase: MenuShowcase },
     { slug: 'popover', name: 'Popover', Showcase: PopoverShowcase },
     { slug: 'tabs', name: 'Tabs', Showcase: TabsShowcase },
