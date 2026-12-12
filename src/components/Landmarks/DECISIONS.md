@@ -1,0 +1,9 @@
+- Landmarks themselves are plain HTML (<header>, <nav>, <main>, <aside>, <footer>, <section aria-label>, <search>). Wrapper components would add nothing, so the library offers what HTML doesn't: a skip link and a check
+- SkipLink is a real <a href="#…">, hidden visually until it has focus (inline style, so it can't be lost to a CSS reset); once focused, only your styles apply. `hideUntilFocused={false}` keeps it visible
+- Activating it moves focus to the target as well as scrolling: following a hash doesn't move focus in every browser, and the next Tab would start from the top again. The target gets tabindex="-1" if it can't take focus (hide its outline with :focus if you like)
+- The default target is #main, falling back to the page's <main> (or role="main") when no element has that id
+- checkLandmarks(root?) reports: no main or more than one; more than one top-level header (banner) or footer (contentinfo), counting only those outside article/aside/main/nav/section; repeated navigation, complementary, form, region or search landmarks that aren't all named or share a name; role="region" with no name. Hidden landmarks are skipped
+- It logs in development (warn: false to only return the list), so it fits in a dev-only effect or a test: expect(checkLandmarks(document, { warn: false })).toEqual([])
+- Names are read from aria-label, aria-labelledby and title only: enough for landmarks, not a full accessible-name computation
+- Not checked: content outside any landmark (axe's "region" rule does that well in tests)
+- Both are plain DOM code shared with the Vue entry; only the SkipLink component is written twice

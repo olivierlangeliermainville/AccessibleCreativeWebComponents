@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -36,7 +36,9 @@ const showGrid = ref(true)
 </script>
 
 <template>
-    <main class="mx-auto max-w-3xl space-y-20 px-6 py-16">
+    <!-- Hidden until focused; these classes only apply once it shows -->
+    <SkipLink class="fixed top-2 left-2 z-50 rounded bg-white px-3 py-2 text-black" />
+    <main id="main" class="mx-auto max-w-3xl space-y-20 px-6 py-16">
         <header>
             <h1 class="text-3xl font-bold">Vue playground</h1>
             <p class="mt-2 text-neutral-400">

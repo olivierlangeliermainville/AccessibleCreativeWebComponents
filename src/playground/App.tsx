@@ -1,4 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react'
+import { SkipLink } from '../components/Landmarks'
 import { Showcase as AccordionShowcase } from '../components/Accordion/Showcase'
 import { Showcase as AlertShowcase } from '../components/Alert/Showcase'
 import { Showcase as BreadcrumbShowcase } from '../components/Breadcrumb/Showcase'
@@ -6,6 +7,7 @@ import { Showcase as ButtonShowcase } from '../components/Button/Showcase'
 import { Showcase as CarouselShowcase } from '../components/Carousel/Showcase'
 import { Showcase as DialogShowcase } from '../components/Dialog/Showcase'
 import { Showcase as DisclosureShowcase } from '../components/Disclosure/Showcase'
+import { Showcase as LandmarksShowcase } from '../components/Landmarks/Showcase'
 import { Showcase as LinkShowcase } from '../components/Link/Showcase'
 import { Showcase as MenuShowcase } from '../components/Menu/Showcase'
 import { Showcase as PopoverShowcase } from '../components/Popover/Showcase'
@@ -22,6 +24,7 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'carousel', name: 'Carousel', Showcase: CarouselShowcase },
     { slug: 'dialog', name: 'Dialog', Showcase: DialogShowcase },
     { slug: 'disclosure', name: 'Disclosure', Showcase: DisclosureShowcase },
+    { slug: 'landmarks', name: 'Landmarks', Showcase: LandmarksShowcase },
     { slug: 'link', name: 'Link', Showcase: LinkShowcase },
     { slug: 'menu', name: 'Menu', Showcase: MenuShowcase },
     { slug: 'popover', name: 'Popover', Showcase: PopoverShowcase },
@@ -55,12 +58,10 @@ export function App() {
 
     return (
         <div className="min-h-screen bg-neutral-950 text-neutral-100 md:flex">
-            <a
-                href="#content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black"
-            >
+            {/* Hidden until focused; these classes only apply once it shows */}
+            <SkipLink href="#content" className="fixed top-2 left-2 z-50 rounded bg-white px-3 py-2 text-black">
                 Skip to content
-            </a>
+            </SkipLink>
 
             <nav
                 aria-label="Components"
