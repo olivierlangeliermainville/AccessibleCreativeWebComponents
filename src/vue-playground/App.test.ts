@@ -1,0 +1,37 @@
+import { render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
+import { axe } from 'jest-axe'
+import { it, expect, vi, beforeAll } from 'vitest'
+import { nextTick } from 'vue'
+import App from './App.vue'
+
+// The playground uses the Vue entry the way a consumer would: compiled SFC templates, dot syntax,
+// kebab-case props, v-model and scoped slots. This checks all of that works together.
+beforeAll(() => {
+    Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { configurable: true, value: 100 })
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 300 })
+    vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
+})
+
+it('mounts the Vue playground from real SFC templates', async () => {
+    const warn = vi.spyOn(console, 'warn')
+    const { container } = render(App)
+    await nextTick()
+    const user = userEvent.setup()
+
+    expect(screen.getByRole('button', { name: 'Which keys work?' })).toHaveAttribute('aria-expanded', 'true')
+
+    const bold = screen.getByRole('button', { name: 'Bold' })
+    await user.click(bold)
+    expect(bold).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('Bold is on')).toBeInTheDocument()
+
+    expect(screen.getByRole('button', { name: 'Stop slide rotation' })).toHaveTextContent('Pause')
+    expect(screen.getAllByRole('button', { name: /^Go to slide/ })).toHaveLength(7)
+    await user.click(screen.getByRole('button', { name: 'Next slide' }))
+    expect(screen.getByText(/Showing slide 2/)).toBeInTheDocument()
+
+    expect(warn).not.toHaveBeenCalled()
+    expect((await axe(container)).violations).toHaveLength(0)
+    warn.mockRestore()
+})

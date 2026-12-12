@@ -1,0 +1,6 @@
+// Vue entry point: import from '@olilm/components/vue'.
+// Same components and behaviour as the React entry, with Vue conventions: slots instead of
+// render functions, emits instead of on* callbacks, and v-model:pressed on ToggleButton.
+export * from './Accordion'
+export * from './Button'
+export * from './Carousel'

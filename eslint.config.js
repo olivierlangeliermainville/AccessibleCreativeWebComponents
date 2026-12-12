@@ -9,12 +9,21 @@ export default defineConfig([
   globalIgnores(['dist']),
   {
     files: ['**/*.{ts,tsx}'],
+    // The Vue build has its own block below: React's hook rules misread Vue's setup() and composables
+    ignores: ['src/vue/**', 'src/vue-playground/**'],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
+  {
+    files: ['src/vue/**/*.ts', 'src/vue-playground/**/*.ts'],
+    extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: {
       globals: globals.browser,
     },

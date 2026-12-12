@@ -1,0 +1,113 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Accordion, Button, ToggleButton, Carousel } from '../vue'
+
+// The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
+
+const items = [
+    { value: 'one', label: 'What is this?', content: 'The same accessible accordion as the React build, in Vue.' },
+    { value: 'two', label: 'Which keys work?', content: 'Arrow Up and Down move between triggers, Home and End jump to the ends.' },
+    { value: 'three', label: 'Can I style it?', content: 'Every part takes class, style and any native attribute.' },
+]
+
+const saving = ref(false)
+const save = () => {
+    saving.value = true
+    setTimeout(() => (saving.value = false), 1500)
+}
+const bold = ref(false)
+
+const slides = ['#f97316', '#eab308', '#22c55e', '#06b6d4', '#6366f1', '#d946ef', '#f43f5e']
+const activeSlide = ref(0)
+</script>
+
+<template>
+    <main class="mx-auto max-w-3xl space-y-20 px-6 py-16">
+        <header>
+            <h1 class="text-3xl font-bold">Vue playground</h1>
+            <p class="mt-2 text-neutral-400">
+                Every component from <code>@olilm/components/vue</code>. The React playground is at
+                <a class="underline" href="/">/</a>.
+            </p>
+        </header>
+
+        <section aria-labelledby="accordion-title">
+            <h2 id="accordion-title" class="text-xl font-semibold">Accordion</h2>
+            <Accordion type="single" default-value="two" class="mt-4">
+                <Accordion.Item
+                    v-for="item in items"
+                    :key="item.value"
+                    :value="item.value"
+                    class="border-t border-white/20 last:border-b"
+                >
+                    <Accordion.Trigger class="w-full cursor-pointer py-3 text-start">{{ item.label }}</Accordion.Trigger>
+                    <Accordion.Panel class="pb-4 text-neutral-400">
+                        <p>{{ item.content }}</p>
+                    </Accordion.Panel>
+                </Accordion.Item>
+            </Accordion>
+        </section>
+
+        <section aria-labelledby="button-title">
+            <h2 id="button-title" class="text-xl font-semibold">Button and ToggleButton</h2>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+                <Button
+                    :loading="saving"
+                    loading-label="Saving…"
+                    class="rounded bg-white px-4 py-2 font-medium text-black data-loading:opacity-60"
+                    @click="save"
+                >
+                    <template #default="{ loading }">{{ loading ? 'Saving…' : 'Save' }}</template>
+                </Button>
+                <Button disabled focusable-when-disabled class="rounded bg-white/10 px-4 py-2 data-disabled:opacity-50">
+                    Unavailable
+                </Button>
+                <ToggleButton
+                    v-model:pressed="bold"
+                    class="rounded border border-white/20 px-4 py-2 font-bold data-pressed:bg-white data-pressed:text-black"
+                >
+                    Bold
+                </ToggleButton>
+                <span class="text-neutral-400">Bold is {{ bold ? 'on' : 'off' }}</span>
+            </div>
+        </section>
+
+        <section aria-labelledby="carousel-title">
+            <h2 id="carousel-title" class="text-xl font-semibold">Carousel</h2>
+            <p class="mt-1 text-neutral-400">
+                Infinite, draggable with momentum, step autoplay. Showing slide {{ activeSlide + 1 }}.
+            </p>
+            <Carousel
+                aria-label="Colour swatches"
+                type="infinite"
+                :gap="16"
+                :drag="{ momentum: true }"
+                :auto-play="{ interval: 4000 }"
+                class="mt-4"
+                @slide-change="activeSlide = $event"
+            >
+                <Carousel.PlayPause class="mb-3 rounded bg-white/10 px-3 py-1 text-sm">
+                    <template #default="{ playing }">{{ playing ? 'Pause' : 'Play' }}</template>
+                </Carousel.PlayPause>
+                <Carousel.Track>
+                    <Carousel.Slide
+                        v-for="(color, index) in slides"
+                        :key="color"
+                        class="grid h-48 w-[calc((100%-32px)/3)] place-items-center rounded-lg text-2xl font-bold text-black"
+                        :style="{ background: color }"
+                    >
+                        {{ index + 1 }}
+                    </Carousel.Slide>
+                </Carousel.Track>
+                <div class="mt-3 flex items-center gap-3">
+                    <Carousel.Prev class="rounded bg-white/10 px-3 py-1">←</Carousel.Prev>
+                    <Carousel.Dots
+                        class="flex gap-2"
+                        dot-class="size-3 rounded-full bg-white/30 aria-[current=true]:bg-white"
+                    />
+                    <Carousel.Next class="rounded bg-white/10 px-3 py-1">→</Carousel.Next>
+                </div>
+            </Carousel>
+        </section>
+    </main>
+</template>

@@ -1,0 +1,11 @@
+- Vue build is a second entry in the same package (`@olilm/components/vue`), not a separate package. React and Vue are both optional peer dependencies
+- Components are written with `defineComponent` and render functions (`h()`), not `.vue` files, so tsup builds them without a Vue compiler plugin. Consumers still use them from SFC templates, dot syntax included
+- Behaviour matches React exactly: the same tests are ported to `@testing-library/vue`
+- Framework-neutral Carousel code is shared, not copied: `options.ts`, `defaults.tsx`, `internal.ts` and the public types come from `src/components/Carousel`
+- Vue conventions instead of React's: emits instead of `on*` callbacks, `v-model:pressed` on ToggleButton, scoped slots instead of render-prop children and function `className`/`style`
+- Per-frame carousel state (drawn position, velocities) lives in plain objects, not refs, so animation never triggers a re-render, the same as React's refs
+- Watchers that start animation loops or touch `window` are created in `onMounted`, so nothing runs during server rendering
+- Watcher sources are primitives (interval, speed, durations), so a new but equal `:auto-play="{…}"` object from the parent restarts nothing
+- A slide redraws itself in `onUpdated`: Vue writes the resting transform back on every re-render, which would otherwise jump a moving slide
+- The Carousel counts slides from its slot before the Track mounts (for the server and the first render), then the Track reports the count. Counting skips the carousel's own controls, whose scoped slots need props
+- Known limitation: same as React. Slides must be the same width and direct children of Carousel.Track
