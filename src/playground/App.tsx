@@ -2,6 +2,7 @@ import { useEffect, useState, type ComponentType } from 'react'
 import { Showcase as AccordionShowcase } from '../components/Accordion/Showcase'
 import { Showcase as ButtonShowcase } from '../components/Button/Showcase'
 import { Showcase as CarouselShowcase } from '../components/Carousel/Showcase'
+import { Showcase as DisclosureShowcase } from '../components/Disclosure/Showcase'
 import { Showcase as TabsShowcase } from '../components/Tabs/Showcase'
 
 // Add a component here and it shows up in the nav
@@ -9,6 +10,7 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'accordion', name: 'Accordion', Showcase: AccordionShowcase },
     { slug: 'button', name: 'Button', Showcase: ButtonShowcase },
     { slug: 'carousel', name: 'Carousel', Showcase: CarouselShowcase },
+    { slug: 'disclosure', name: 'Disclosure', Showcase: DisclosureShowcase },
     { slug: 'tabs', name: 'Tabs', Showcase: TabsShowcase },
 ]
 

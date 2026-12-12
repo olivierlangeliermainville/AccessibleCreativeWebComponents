@@ -4,4 +4,5 @@
 export * from './Accordion'
 export * from './Button'
 export * from './Carousel'
+export * from './Disclosure'
 export * from './Tabs'

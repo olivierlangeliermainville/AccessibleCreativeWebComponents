@@ -1,0 +1,8 @@
+- Follows the WAI-ARIA Disclosure pattern: a `<button>` with `aria-expanded` and `aria-controls`, and a panel that is `hidden` while closed
+- Separate from Accordion.Item on purpose: no heading wrapper and no `role="region"`. A disclosure is often inline ("Show transcript"), where a heading or a landmark would be noise. Wrap the trigger in a heading yourself when it does start a section
+- Controlled (`open` + `onOpenChange`) or uncontrolled (`defaultOpen`). preventDefault in the trigger's onClick cancels the toggle, as on ToggleButton
+- `data-open` on the root, so an icon anywhere inside can be styled with `group-data-[open]:` and no state
+- Trigger children can be a function of `{ open }` to swap an icon. Keep the text the same in both states: aria-expanded already says whether it's open
+- The panel stays mounted while closed, so its state is kept and it renders on the server
+- No Escape-to-close or click-outside: those belong to popovers and menus, not to content in the page flow
+- Not yet: `hidden="until-found"`, so find-in-page could open a closed panel

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion, Button, ToggleButton, Carousel, Tabs } from '../vue'
+import { Accordion, Button, ToggleButton, Carousel, Disclosure, Tabs } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -26,6 +26,7 @@ const sections = [
     { value: 'soon', label: 'Coming soon', content: 'Disabled, so arrow keys skip it.', disabled: true },
 ]
 const section = ref('overview')
+const details = ref(false)
 </script>
 
 <template>
@@ -115,6 +116,20 @@ const section = ref('overview')
                     <Carousel.Next class="rounded bg-white/10 px-3 py-1">→</Carousel.Next>
                 </div>
             </Carousel>
+        </section>
+
+        <section aria-labelledby="disclosure-title">
+            <h2 id="disclosure-title" class="text-xl font-semibold">Disclosure</h2>
+            <p class="mt-1 text-neutral-400">Details are {{ details ? 'shown' : 'hidden' }}.</p>
+            <Disclosure v-model:open="details" class="group mt-4">
+                <Disclosure.Trigger class="inline-flex cursor-pointer items-center gap-2 rounded px-3 py-2 hover:bg-white/5">
+                    <span aria-hidden="true" class="inline-block transition-transform group-data-[open]:rotate-90">▶</span>
+                    Shipping details
+                </Disclosure.Trigger>
+                <Disclosure.Panel class="px-3 pt-2 text-neutral-400">
+                    <p>Ships in 2 to 3 business days. Free returns within 30 days.</p>
+                </Disclosure.Panel>
+            </Disclosure>
         </section>
 
         <section aria-labelledby="tabs-title">
