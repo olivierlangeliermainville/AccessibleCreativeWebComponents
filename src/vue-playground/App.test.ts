@@ -76,6 +76,11 @@ it('mounts the Vue playground from real SFC templates', async () => {
     expect(screen.getByText('Shipping: express')).toBeInTheDocument()
     expect(screen.getByRole('radiogroup', { name: 'Shipping speed' })).toBeInTheDocument()
 
+    screen.getByRole('slider', { name: 'Minimum price' }).focus()
+    await user.keyboard('{PageUp}')
+    expect(screen.getByText('Price: $300 to $800')).toBeInTheDocument()
+    expect(screen.getByRole('slider', { name: 'Maximum price' })).toHaveAttribute('aria-valuetext', '$800')
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

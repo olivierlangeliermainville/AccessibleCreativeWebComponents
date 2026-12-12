@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -36,6 +36,8 @@ const showGrid = ref(true)
 const storage = ref(62)
 const wifi = ref(true)
 const speed = ref<string | null>('standard')
+const priceRange = ref([200, 800])
+const dollars = (v: number) => `$${v}`
 const condiments = ref([true, false, false])
 const condimentNames = ['Lettuce', 'Tomato', 'Mustard']
 const allCondiments = computed(() => groupChecked(condiments.value))
@@ -319,6 +321,24 @@ const setAllCondiments = (on: boolean) => (condiments.value = condiments.value.m
                 <label class="flex items-center gap-2 text-neutral-500"><RadioGroup.Item value="overnight" disabled /> Overnight</label>
             </RadioGroup>
             <p class="mt-1 text-neutral-400">Shipping: {{ speed }}</p>
+        </section>
+
+        <section aria-labelledby="slider-title">
+            <h2 id="slider-title" class="text-xl font-semibold">Slider</h2>
+            <Slider v-model:value="priceRange" :max="1000" :step="10" :get-value-text="dollars" class="mt-4 max-w-sm">
+                <Slider.Label class="text-sm">Price</Slider.Label>
+                <Slider.Track class="block h-6 w-full cursor-pointer rounded-full bg-white/15 bg-clip-content py-[9px]">
+                    <Slider.Range class="inset-y-[9px] rounded-full bg-emerald-400" />
+                    <Slider.Thumb
+                        v-for="(_, i) in priceRange"
+                        :key="i"
+                        :index="i"
+                        :aria-label="i === 0 ? 'Minimum price' : 'Maximum price'"
+                        class="top-1/2 block size-5 -translate-y-1/2 rounded-full border-2 border-emerald-400 bg-white"
+                    />
+                </Slider.Track>
+            </Slider>
+            <p class="mt-1 text-neutral-400">Price: {{ dollars(priceRange[0]) }} to {{ dollars(priceRange[1]) }}</p>
         </section>
 
         <section aria-labelledby="disclosure-title">

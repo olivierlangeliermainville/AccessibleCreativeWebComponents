@@ -3,8 +3,8 @@
 Accessible, headless components for React and Vue. One package, two entry points:
 
 ```ts
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter, Switch, Checkbox, groupChecked, RadioGroup } from '@olilm/components'     // React 18+
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter, Switch, Checkbox, groupChecked, RadioGroup } from '@olilm/components/vue' // Vue 3.5+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider } from '@olilm/components'     // React 18+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider } from '@olilm/components/vue' // Vue 3.5+
 ```
 
 React and Vue are both optional peer dependencies, so you only install the one you use.
@@ -55,6 +55,7 @@ const bold = ref(false)
 | `<Tooltip open onOpenChange>`, `<Popover …>`          | `<Tooltip v-model:open>`, `<Popover v-model:open>` (both optional)   |
 | `<Checkbox checked onCheckedChange>` (`'mixed'` too)  | `<Checkbox v-model:checked>` (or `default-checked`)                  |
 | `<RadioGroup value onValueChange>`                    | `<RadioGroup v-model:value>` (or `default-value` uncontrolled)       |
+| `<Slider value onValueChange onValueCommit>` (arrays) | `<Slider v-model:value @value-commit>`; `<Slider.Thumb :index>`      |
 | `<Switch checked onCheckedChange>`                    | `<Switch v-model:checked>` (or `default-checked`), slot gets `{ checked }` |
 | `<Disclosure open onOpenChange>`                      | `<Disclosure v-model:open>` (or `default-open` uncontrolled)         |
 | `<Disclosure.Trigger>{({ open }) => …}</…>`           | `#default="{ open }"` on `Disclosure.Trigger` or `Disclosure`       |
