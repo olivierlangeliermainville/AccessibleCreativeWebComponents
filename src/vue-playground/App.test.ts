@@ -89,6 +89,10 @@ it('mounts the Vue playground from real SFC templates', async () => {
     expect(screen.getByText('Price: $300 to $800')).toBeInTheDocument()
     expect(screen.getByRole('slider', { name: 'Maximum price' })).toHaveAttribute('aria-valuetext', '$800')
 
+    await user.type(screen.getByRole('combobox', { name: 'Country' }), 'me')
+    await user.keyboard('{ArrowDown}{Enter}')
+    expect(screen.getByText('Country: México')).toBeInTheDocument()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

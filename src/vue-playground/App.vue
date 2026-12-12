@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Menubar, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Checkbox, groupChecked, RadioGroup, Slider, Combobox, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Menubar, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -38,6 +38,8 @@ const wifi = ref(true)
 const speed = ref<string | null>('standard')
 const priceRange = ref([200, 800])
 const sortBy = ref('name')
+const country = ref<string | null>(null)
+const countries = ['Canada', 'Chile', 'France', 'México', 'Peru']
 const dollars = (v: number) => `$${v}`
 const condiments = ref([true, false, false])
 const condimentNames = ['Lettuce', 'Tomato', 'Mustard']
@@ -368,6 +370,21 @@ const setAllCondiments = (on: boolean) => (condiments.value = condiments.value.m
                 </Slider.Track>
             </Slider>
             <p class="mt-1 text-neutral-400">Price: {{ dollars(priceRange[0]) }} to {{ dollars(priceRange[1]) }}</p>
+        </section>
+
+        <section aria-labelledby="combobox-title">
+            <h2 id="combobox-title" class="text-xl font-semibold">Combobox</h2>
+            <Combobox v-model:value="country" class="relative mt-4 max-w-sm">
+                <Combobox.Label class="block text-sm">Country</Combobox.Label>
+                <Combobox.Input class="mt-1 w-full rounded-md border border-white/20 bg-transparent px-3 py-2" />
+                <Combobox.Listbox class="absolute z-10 mt-1 w-full rounded-md bg-neutral-900 p-1 shadow-xl">
+                    <Combobox.Option v-for="name in countries" :key="name" :value="name" class="rounded px-3 py-1.5 data-[highlighted]:bg-white/10">
+                        {{ name }}
+                    </Combobox.Option>
+                </Combobox.Listbox>
+                <Combobox.Empty class="mt-1 text-sm text-amber-300">No country matches.</Combobox.Empty>
+            </Combobox>
+            <p class="mt-1 text-neutral-400">Country: {{ country ?? 'none' }}</p>
         </section>
 
         <section aria-labelledby="disclosure-title">
