@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -33,6 +33,7 @@ const cartOpen = ref(false)
 const emailError = ref('')
 const lastAction = ref('nothing yet')
 const showGrid = ref(true)
+const storage = ref(62)
 </script>
 
 <template>
@@ -255,6 +256,20 @@ const showGrid = ref(true)
                     </Popover.Content>
                 </Popover>
             </div>
+        </section>
+
+        <section aria-labelledby="meter-title">
+            <h2 id="meter-title" class="text-xl font-semibold">Meter</h2>
+            <Meter :value="storage" :low="70" :high="90" :optimum="0" :value-text="`${storage} of 100 GB used`" class="group mt-4 max-w-sm">
+                <div class="flex justify-between text-sm">
+                    <Meter.Label>Storage</Meter.Label>
+                    <Meter.Value class="text-neutral-400" />
+                </div>
+                <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                    <Meter.Indicator class="h-full bg-emerald-400 group-data-[level=suboptimum]:bg-amber-400 group-data-[level=poor]:bg-red-500" />
+                </div>
+            </Meter>
+            <button type="button" class="mt-3 cursor-pointer rounded px-3 py-1 hover:bg-white/5" @click="storage = storage >= 95 ? 20 : storage + 10">Add files</button>
         </section>
 
         <section aria-labelledby="disclosure-title">

@@ -59,6 +59,10 @@ it('mounts the Vue playground from real SFC templates', async () => {
 
     expect(screen.getByRole('link', { name: 'ARIA Authoring Practices (opens in a new tab)' })).toHaveAttribute('target', '_blank')
 
+    expect(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('aria-valuetext', '62 of 100 GB used')
+    await user.click(screen.getByRole('button', { name: 'Add files' }))
+    expect(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('data-level', 'suboptimum')
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

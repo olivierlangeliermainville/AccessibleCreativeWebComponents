@@ -10,6 +10,7 @@ import { Showcase as DisclosureShowcase } from '../components/Disclosure/Showcas
 import { Showcase as LandmarksShowcase } from '../components/Landmarks/Showcase'
 import { Showcase as LinkShowcase } from '../components/Link/Showcase'
 import { Showcase as MenuShowcase } from '../components/Menu/Showcase'
+import { Showcase as MeterShowcase } from '../components/Meter/Showcase'
 import { Showcase as PopoverShowcase } from '../components/Popover/Showcase'
 import { Showcase as TabsShowcase } from '../components/Tabs/Showcase'
 import { Showcase as ToggleGroupShowcase } from '../components/ToggleGroup/Showcase'
@@ -27,6 +28,7 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'landmarks', name: 'Landmarks', Showcase: LandmarksShowcase },
     { slug: 'link', name: 'Link', Showcase: LinkShowcase },
     { slug: 'menu', name: 'Menu', Showcase: MenuShowcase },
+    { slug: 'meter', name: 'Meter', Showcase: MeterShowcase },
     { slug: 'popover', name: 'Popover', Showcase: PopoverShowcase },
     { slug: 'tabs', name: 'Tabs', Showcase: TabsShowcase },
     { slug: 'toggle-group', name: 'ToggleGroup', Showcase: ToggleGroupShowcase },
