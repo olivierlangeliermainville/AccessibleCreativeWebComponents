@@ -3,8 +3,8 @@
 Accessible, headless components for React and Vue. One package, two entry points:
 
 ```ts
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter } from '@olilm/components'     // React 18+
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter } from '@olilm/components/vue' // Vue 3.5+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter, Switch } from '@olilm/components'     // React 18+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip, Alert, announce, Link, Breadcrumb, SkipLink, checkLandmarks, Meter, Switch } from '@olilm/components/vue' // Vue 3.5+
 ```
 
 React and Vue are both optional peer dependencies, so you only install the one you use.
@@ -53,6 +53,7 @@ const bold = ref(false)
 | `<Menu.Item onSelect>`                                | `<Menu.Item @select>`; `preventDefault()` keeps the menu open        |
 | `<Menu.CheckboxItem checked onCheckedChange>`         | `<Menu.CheckboxItem v-model:checked>`, slot gets `{ checked }`       |
 | `<Tooltip open onOpenChange>`, `<Popover …>`          | `<Tooltip v-model:open>`, `<Popover v-model:open>` (both optional)   |
+| `<Switch checked onCheckedChange>`                    | `<Switch v-model:checked>` (or `default-checked`), slot gets `{ checked }` |
 | `<Disclosure open onOpenChange>`                      | `<Disclosure v-model:open>` (or `default-open` uncontrolled)         |
 | `<Disclosure.Trigger>{({ open }) => …}</…>`           | `#default="{ open }"` on `Disclosure.Trigger` or `Disclosure`       |
 | `<Meter.Value>{({ percent, text }) => …}</…>`         | `<Meter.Value>` with `#default="{ percent, text }"`                |

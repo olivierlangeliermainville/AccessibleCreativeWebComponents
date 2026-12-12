@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Breadcrumb, Link, SkipLink, Meter, Switch, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -34,6 +34,7 @@ const emailError = ref('')
 const lastAction = ref('nothing yet')
 const showGrid = ref(true)
 const storage = ref(62)
+const wifi = ref(true)
 </script>
 
 <template>
@@ -270,6 +271,21 @@ const storage = ref(62)
                 </div>
             </Meter>
             <button type="button" class="mt-3 cursor-pointer rounded px-3 py-1 hover:bg-white/5" @click="storage = storage >= 95 ? 20 : storage + 10">Add files</button>
+        </section>
+
+        <section aria-labelledby="switch-title">
+            <h2 id="switch-title" class="text-xl font-semibold">Switch</h2>
+            <div class="mt-4 flex max-w-sm items-center justify-between">
+                <label for="vue-wifi">Wi-Fi</label>
+                <Switch
+                    id="vue-wifi"
+                    v-model:checked="wifi"
+                    class="inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-white/10 data-[checked]:bg-emerald-500"
+                >
+                    <Switch.Thumb class="ms-0.5 size-5 rounded-full bg-white transition-transform data-[checked]:translate-x-5" />
+                </Switch>
+            </div>
+            <p class="mt-1 text-neutral-400">Wi-Fi is {{ wifi ? 'on' : 'off' }}.</p>
         </section>
 
         <section aria-labelledby="disclosure-title">

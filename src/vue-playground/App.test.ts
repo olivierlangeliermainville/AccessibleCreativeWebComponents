@@ -63,6 +63,9 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.click(screen.getByRole('button', { name: 'Add files' }))
     expect(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('data-level', 'suboptimum')
 
+    await user.click(screen.getByRole('switch', { name: 'Wi-Fi' }))
+    expect(screen.getByText('Wi-Fi is off.')).toBeInTheDocument()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()
