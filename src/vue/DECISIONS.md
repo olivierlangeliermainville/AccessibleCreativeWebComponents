@@ -14,4 +14,6 @@
 - Roving focus (Tabs, ToggleGroup) and ToggleGroup's value logic are shared with React from `src/components/Helpers/roving.ts` and `src/components/ToggleGroup/logic.ts`
 - Dialog renders a native <dialog> in place, with no Teleport: showModal() puts it in the top layer. It opens in a watcher started in onMounted, so nothing runs on the server
 - Menu items emit `select` (with a cancelable Event) instead of an onSelect prop, and CheckboxItem uses `v-model:checked`
+- Tooltip and Popover share their behaviour with React: the Tooltip controller (src/components/Tooltip/controller.ts) and the outside-press and first-focus helpers from Menu and Dialog
+- Testing note: @testing-library/vue moves the mounted nodes into its container after mounting, which silently drops focus given during mount (a default-open Dialog). Real apps don't move nodes
 - Known limitation: same as React. Slides must be the same width and direct children of Carousel.Track

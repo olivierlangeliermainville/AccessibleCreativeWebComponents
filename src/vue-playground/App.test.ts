@@ -51,6 +51,12 @@ it('mounts the Vue playground from real SFC templates', async () => {
     await user.click(screen.getByRole('menuitemcheckbox', { name: /Show grid/ }))
     expect(screen.getByText(/Grid off/)).toBeInTheDocument()
 
+    expect(screen.getByRole('button', { name: 'Publish' })).toHaveAccessibleDescription('Visible to everyone with the link')
+    await user.click(screen.getByRole('button', { name: 'Share' }))
+    expect(screen.getByRole('dialog', { name: 'Share this page' })).toBeVisible()
+    await user.keyboard('{Escape}')
+    expect(screen.getByRole('button', { name: 'Share' })).toHaveFocus()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

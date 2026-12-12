@@ -5,8 +5,10 @@ import { Showcase as CarouselShowcase } from '../components/Carousel/Showcase'
 import { Showcase as DialogShowcase } from '../components/Dialog/Showcase'
 import { Showcase as DisclosureShowcase } from '../components/Disclosure/Showcase'
 import { Showcase as MenuShowcase } from '../components/Menu/Showcase'
+import { Showcase as PopoverShowcase } from '../components/Popover/Showcase'
 import { Showcase as TabsShowcase } from '../components/Tabs/Showcase'
 import { Showcase as ToggleGroupShowcase } from '../components/ToggleGroup/Showcase'
+import { Showcase as TooltipShowcase } from '../components/Tooltip/Showcase'
 
 // Add a component here and it shows up in the nav
 const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
@@ -16,8 +18,10 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'dialog', name: 'Dialog', Showcase: DialogShowcase },
     { slug: 'disclosure', name: 'Disclosure', Showcase: DisclosureShowcase },
     { slug: 'menu', name: 'Menu', Showcase: MenuShowcase },
+    { slug: 'popover', name: 'Popover', Showcase: PopoverShowcase },
     { slug: 'tabs', name: 'Tabs', Showcase: TabsShowcase },
     { slug: 'toggle-group', name: 'ToggleGroup', Showcase: ToggleGroupShowcase },
+    { slug: 'tooltip', name: 'Tooltip', Showcase: TooltipShowcase },
 ]
 
 function slugFromHash() {

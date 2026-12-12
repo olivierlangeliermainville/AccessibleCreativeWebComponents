@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Tabs, ToggleGroup } from '../vue'
+import { Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -199,6 +199,29 @@ const showGrid = ref(true)
                     </Menu.CheckboxItem>
                 </Menu.Content>
             </Menu>
+        </section>
+
+        <section aria-labelledby="tooltip-title">
+            <h2 id="tooltip-title" class="text-xl font-semibold">Tooltip and Popover</h2>
+            <div class="mt-4 flex flex-wrap items-start gap-3">
+                <Tooltip class="relative inline-flex">
+                    <Tooltip.Trigger class="cursor-pointer rounded-md bg-white/10 px-3 py-2">Publish</Tooltip.Trigger>
+                    <Tooltip.Content class="absolute bottom-full left-1/2 z-10 -translate-x-1/2 pb-2 whitespace-nowrap">
+                        <span class="block rounded bg-white px-2 py-1 text-sm text-black">Visible to everyone with the link</span>
+                    </Tooltip.Content>
+                </Tooltip>
+                <Popover class="relative">
+                    <Popover.Trigger class="cursor-pointer rounded-md bg-white/10 px-3 py-2">Share</Popover.Trigger>
+                    <Popover.Content class="absolute top-full left-0 z-10 mt-2 w-72 rounded-lg bg-neutral-900 p-4 shadow-xl">
+                        <Popover.Title class="font-semibold">Share this page</Popover.Title>
+                        <label class="mt-3 block text-sm">
+                            Link
+                            <input class="mt-1 block w-full rounded border border-white/20 bg-transparent px-2 py-1" readonly value="https://example.com" />
+                        </label>
+                        <Popover.Close class="mt-3 cursor-pointer rounded bg-white px-3 py-1 text-sm text-black">Done</Popover.Close>
+                    </Popover.Content>
+                </Popover>
+            </div>
         </section>
 
         <section aria-labelledby="disclosure-title">

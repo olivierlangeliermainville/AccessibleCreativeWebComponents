@@ -19,7 +19,7 @@ const TABBABLE = [
  * Where focus goes when the dialog opens: an element marked `data-autofocus` (or `autofocus`),
  * else the first thing you can tab to, else the dialog itself.
  */
-export function focusInitial(dialog: HTMLDialogElement) {
+export function focusInitial(dialog: HTMLElement) {
     const target =
         dialog.querySelector<HTMLElement>('[data-autofocus], [autofocus]') ??
         Array.from(dialog.querySelectorAll<HTMLElement>(TABBABLE)).find((el) => !el.closest('[hidden], [inert]'))

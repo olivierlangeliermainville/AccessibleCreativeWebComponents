@@ -3,8 +3,8 @@
 Accessible, headless components for React and Vue. One package, two entry points:
 
 ```ts
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Tabs } from '@olilm/components'     // React 18+
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Tabs } from '@olilm/components/vue' // Vue 3.5+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip } from '@olilm/components'     // React 18+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, Tooltip } from '@olilm/components/vue' // Vue 3.5+
 ```
 
 React and Vue are both optional peer dependencies, so you only install the one you use.
@@ -52,6 +52,7 @@ const bold = ref(false)
 | `<Menu open onOpenChange>`                            | `<Menu v-model:open>` (or `default-open` uncontrolled)               |
 | `<Menu.Item onSelect>`                                | `<Menu.Item @select>`; `preventDefault()` keeps the menu open        |
 | `<Menu.CheckboxItem checked onCheckedChange>`         | `<Menu.CheckboxItem v-model:checked>`, slot gets `{ checked }`       |
+| `<Tooltip open onOpenChange>`, `<Popover …>`          | `<Tooltip v-model:open>`, `<Popover v-model:open>` (both optional)   |
 | `<Disclosure open onOpenChange>`                      | `<Disclosure v-model:open>` (or `default-open` uncontrolled)         |
 | `<Disclosure.Trigger>{({ open }) => …}</…>`           | `#default="{ open }"` on `Disclosure.Trigger` or `Disclosure`       |
 | `children` as a function on `Button`, `ToggleButton`  | default scoped slot: `#default="{ disabled, loading, pressed }"`     |

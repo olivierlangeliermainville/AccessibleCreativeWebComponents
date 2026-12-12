@@ -1,0 +1,8 @@
+- A non-modal dialog: role="dialog" without aria-modal, opened by a trigger with aria-haspopup="dialog" and aria-expanded. The rest of the page stays usable, unlike Dialog
+- Use it when the floating content has fields, links or buttons. A Tooltip can't hold anything interactive
+- Opening moves focus in (data-autofocus, else the first focusable element, else the panel), with Dialog's helper
+- Escape and Popover.Close close it and return focus to the trigger. Escape stops there, so a Dialog around it stays open
+- A press outside (pointerdown, capture phase) closes it without moving focus. So does focus leaving it any other way, for example Tab past the last field: a popover left open behind the user's focus would be lost
+- Named by Popover.Title (a heading, h2 by default) or aria-label
+- Content stays mounted and `hidden` while closed, and renders on the server
+- No positioning or native `popover` attribute yet: placing the panel in the top layer would need CSS anchor positioning to follow the trigger, which isn't reliable in every browser. The root <div> is there to be `relative`

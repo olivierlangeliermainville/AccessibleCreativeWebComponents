@@ -1,0 +1,12 @@
+- Meets WCAG 1.4.13 (Content on Hover or Focus):
+  - Hoverable: the root <span> wraps the trigger and the tooltip, so pointerleave only fires when the pointer leaves both. A close delay (150 ms) lets the pointer cross a gap; the showcase uses padding instead of margin so there's no gap at all
+  - Persistent: no auto-hide timer. It stays until hover and focus have both gone, or Escape
+  - Dismissible: Escape hides it without moving focus or the pointer, and it stays hidden until the pointer leaves or focus moves. Escape is caught in the capture phase and stopped only when a tooltip was showing, so a Dialog or Menu around the trigger stays open
+- Hover waits `openDelay` (500 ms) so tooltips don't flash as the pointer passes. Keyboard focus (:focus-visible) shows at once; a mouse click that focuses the trigger doesn't
+- Once a tooltip shows, moving to another one within 300 ms skips the delay (a toolbar of icon buttons). Only one tooltip shows at a time
+- The trigger points at the tooltip with aria-describedby all the time, even while it's hidden, so screen reader users get the text without hovering. `kind="label"` uses aria-labelledby instead, for icon-only buttons whose tooltip is their name
+- role="tooltip" content is a <span>, so a tooltip can sit inside a paragraph. Keep it short and non-interactive: nothing in it is reachable with Tab. Anything with links or buttons is a Popover
+- Touch pointers are ignored: there is no hover on touch, and a tap focuses the trigger instead
+- Trigger is always a <button>. Tooltips on non-focusable elements can't be reached by keyboard, so they aren't offered
+- No positioning: place the content against the root yourself. No collision handling near screen edges yet
+- The hover/focus/timer logic is a framework-neutral controller (controller.ts), shared with Vue
