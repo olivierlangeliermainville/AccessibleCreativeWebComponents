@@ -43,6 +43,14 @@ it('mounts the Vue playground from real SFC templates', async () => {
     expect(screen.getByText('The cart drawer is closed.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Open cart' })).toHaveFocus()
 
+    await user.click(screen.getByRole('button', { name: 'Actions' }))
+    expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus()
+    await user.keyboard('d{Enter}')
+    expect(screen.getByText(/Last action: Duplicate/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Actions' }))
+    await user.click(screen.getByRole('menuitemcheckbox', { name: /Show grid/ }))
+    expect(screen.getByText(/Grid off/)).toBeInTheDocument()
+
     await user.click(screen.getByRole('button', { name: 'Shipping details' }))
     expect(screen.getByText('Details are shown.')).toBeInTheDocument()
     expect(screen.getByText(/Ships in 2 to 3/)).toBeVisible()

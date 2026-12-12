@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Tabs, ToggleGroup } from '../vue'
+import { Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Tabs, ToggleGroup } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -30,6 +30,8 @@ const details = ref(false)
 const align = ref<string | null>('left')
 const formatting = ref<string[]>(['bold'])
 const cartOpen = ref(false)
+const lastAction = ref('nothing yet')
+const showGrid = ref(true)
 </script>
 
 <template>
@@ -172,6 +174,31 @@ const cartOpen = ref(false)
                     </ul>
                 </Dialog.Content>
             </Dialog>
+        </section>
+
+        <section aria-labelledby="menu-title">
+            <h2 id="menu-title" class="text-xl font-semibold">Menu</h2>
+            <p class="mt-1 text-neutral-400">Last action: {{ lastAction }}. Grid {{ showGrid ? 'on' : 'off' }}.</p>
+            <Menu class="relative mt-4 inline-block">
+                <Menu.Trigger class="cursor-pointer rounded-md bg-white/10 px-4 py-2">Actions</Menu.Trigger>
+                <Menu.Content class="absolute top-full left-0 z-10 mt-2 min-w-48 rounded-lg bg-neutral-900 p-1 shadow-xl">
+                    <Menu.Item
+                        v-for="action in ['Edit', 'Duplicate', 'Delete']"
+                        :key="action"
+                        class="cursor-pointer rounded px-3 py-1.5 text-sm outline-none focus:bg-white/10"
+                        @select="lastAction = action"
+                    >
+                        {{ action }}
+                    </Menu.Item>
+                    <Menu.Separator class="my-1 h-px bg-white/10" />
+                    <Menu.CheckboxItem
+                        v-model:checked="showGrid"
+                        class="flex cursor-pointer justify-between rounded px-3 py-1.5 text-sm outline-none focus:bg-white/10"
+                    >
+                        <template #default="{ checked }">Show grid <span aria-hidden="true">{{ checked ? '✓' : '' }}</span></template>
+                    </Menu.CheckboxItem>
+                </Menu.Content>
+            </Menu>
         </section>
 
         <section aria-labelledby="disclosure-title">

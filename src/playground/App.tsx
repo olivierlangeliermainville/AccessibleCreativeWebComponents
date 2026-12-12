@@ -4,6 +4,7 @@ import { Showcase as ButtonShowcase } from '../components/Button/Showcase'
 import { Showcase as CarouselShowcase } from '../components/Carousel/Showcase'
 import { Showcase as DialogShowcase } from '../components/Dialog/Showcase'
 import { Showcase as DisclosureShowcase } from '../components/Disclosure/Showcase'
+import { Showcase as MenuShowcase } from '../components/Menu/Showcase'
 import { Showcase as TabsShowcase } from '../components/Tabs/Showcase'
 import { Showcase as ToggleGroupShowcase } from '../components/ToggleGroup/Showcase'
 
@@ -14,6 +15,7 @@ const pages: { slug: string; name: string; Showcase: ComponentType }[] = [
     { slug: 'carousel', name: 'Carousel', Showcase: CarouselShowcase },
     { slug: 'dialog', name: 'Dialog', Showcase: DialogShowcase },
     { slug: 'disclosure', name: 'Disclosure', Showcase: DisclosureShowcase },
+    { slug: 'menu', name: 'Menu', Showcase: MenuShowcase },
     { slug: 'tabs', name: 'Tabs', Showcase: TabsShowcase },
     { slug: 'toggle-group', name: 'ToggleGroup', Showcase: ToggleGroupShowcase },
 ]

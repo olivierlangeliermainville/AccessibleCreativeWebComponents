@@ -3,8 +3,8 @@
 Accessible, headless components for React and Vue. One package, two entry points:
 
 ```ts
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Tabs } from '@olilm/components'     // React 18+
-import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Tabs } from '@olilm/components/vue' // Vue 3.5+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Tabs } from '@olilm/components'     // React 18+
+import { Accordion, Button, ToggleButton, ToggleGroup, Carousel, Dialog, Disclosure, Menu, Tabs } from '@olilm/components/vue' // Vue 3.5+
 ```
 
 React and Vue are both optional peer dependencies, so you only install the one you use.
@@ -49,6 +49,9 @@ const bold = ref(false)
 | `<ToggleGroup type value onValueChange>`              | `<ToggleGroup type v-model:value>` (or `default-value` uncontrolled) |
 | `<Dialog open onOpenChange>`                          | `<Dialog v-model:open>` (or `default-open` uncontrolled)             |
 | `onCancel` on `Dialog.Content` (Escape)               | `@cancel`; `preventDefault()` in either keeps it open                |
+| `<Menu open onOpenChange>`                            | `<Menu v-model:open>` (or `default-open` uncontrolled)               |
+| `<Menu.Item onSelect>`                                | `<Menu.Item @select>`; `preventDefault()` keeps the menu open        |
+| `<Menu.CheckboxItem checked onCheckedChange>`         | `<Menu.CheckboxItem v-model:checked>`, slot gets `{ checked }`       |
 | `<Disclosure open onOpenChange>`                      | `<Disclosure v-model:open>` (or `default-open` uncontrolled)         |
 | `<Disclosure.Trigger>{({ open }) => …}</…>`           | `#default="{ open }"` on `Disclosure.Trigger` or `Disclosure`       |
 | `children` as a function on `Button`, `ToggleButton`  | default scoped slot: `#default="{ disabled, loading, pressed }"`     |

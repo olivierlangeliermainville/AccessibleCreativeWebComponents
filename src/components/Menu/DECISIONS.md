@@ -1,0 +1,12 @@
+- Follows the WAI-ARIA Menu Button pattern: a trigger with aria-haspopup="menu" and aria-expanded, and a role="menu" named by the trigger (unless you give it aria-label)
+- Opening: click, Enter or Space focus the first item; Arrow Down the first, Arrow Up the last. Focus moves into the menu, items are tabindex -1 and focus is moved by hand
+- In the menu: arrows wrap, Home and End jump. Disabled items use aria-disabled and stay reachable, so users can find them and learn they exist
+- Typeahead: letters typed within 500 ms build a search; the same letter again cycles through matches. Space types a space while a search is running, else it activates. `textValue` gives the text to match when an item has icons or shortcut hints
+- Choosing (click, Enter, Space) runs onSelect, closes, and returns focus to the trigger. onSelect gets a cancelable Event: preventDefault keeps the menu open
+- Escape closes and returns focus. It also stops propagation, so a Dialog around the menu stays open
+- Tab closes and lets focus move on. A press outside (pointerdown, capture phase) closes without moving focus: the user chose where it goes. Focus leaving the menu any other way closes it too
+- Focus follows the pointer on hover, so keyboard and mouse share one position and a single `focus:` style covers both
+- Items with href render as <a role="menuitem">, for navigation
+- CheckboxItem: role=menuitemcheckbox with aria-checked, controlled or uncontrolled, plus data-checked and the state for a check mark. Closes like any item by default
+- Content stays mounted and `hidden` while closed, like the other components, and renders on the server
+- No positioning: the Menu root renders a <div> to be `relative`, and Content is yours to place. No submenus or radio items yet
