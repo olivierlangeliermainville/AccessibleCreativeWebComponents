@@ -1,0 +1,7 @@
+- Follows the WAI-ARIA Alert pattern: role="alert" (assertive) for errors, role="status" (polite) with `politeness="polite"` for confirmations. aria-atomic so the whole message is read, not just the changed part
+- Never moves focus. An alert that needs an answer is a Dialog with role="alertdialog"
+- Screen readers announce changes to live regions that already exist. Content that arrives together with its region is often missed, so by default the content appears 100 ms after the region mounts. Both `{error && <Alert>}` and an always-mounted `<Alert>{error}</Alert>` are announced
+- `delayOnMount={false}` renders the content at once, for messages that are on the page from the server (they're read with the page, not announced)
+- No auto-dismiss: a message that vanishes on a timer breaks WCAG 2.2.1 and is lost to slow readers. Remove it when it's no longer true
+- `announce(message)` covers messages with nothing on screen ("Added to cart"). It keeps one visually hidden region per politeness level in <body>, empties it before writing so repeating a message re-reads it, and clears the text after 7 s so it isn't found later when reading the page
+- announce() is plain DOM code, shared as-is by the Vue entry

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
+import { Alert, announce, Accordion, Button, ToggleButton, Carousel, Dialog, Disclosure, Menu, Popover, Tabs, ToggleGroup, Tooltip } from '../vue'
 
 // The Vue entry, used the way a consumer would: SFC templates, dot syntax, kebab-case props.
 
@@ -30,6 +30,7 @@ const details = ref(false)
 const align = ref<string | null>('left')
 const formatting = ref<string[]>(['bold'])
 const cartOpen = ref(false)
+const emailError = ref('')
 const lastAction = ref('nothing yet')
 const showGrid = ref(true)
 </script>
@@ -43,6 +44,19 @@ const showGrid = ref(true)
                 <a class="underline" href="/">/</a>.
             </p>
         </header>
+
+        <section aria-labelledby="alert-title">
+            <h2 id="alert-title" class="text-xl font-semibold">Alert</h2>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-md bg-white/10 px-4 py-2" @click="emailError = 'Enter an email address.'">
+                    Submit empty form
+                </button>
+                <button type="button" class="cursor-pointer rounded-md bg-white/10 px-4 py-2" @click="announce('Added to cart')">
+                    Add to cart
+                </button>
+            </div>
+            <Alert class="mt-3 text-sm text-red-400">{{ emailError }}</Alert>
+        </section>
 
         <section aria-labelledby="accordion-title">
             <h2 id="accordion-title" class="text-xl font-semibold">Accordion</h2>
