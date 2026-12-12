@@ -13,7 +13,7 @@ import {
     FrameDemo,
     OffScreenDemo,
     LabelsDemo,
-} from './demos'
+} from './Demos'
 
 function Demo({ title, description, props, children }: { title: string; description: string; props: string; children: ReactNode }) {
     return (
@@ -28,8 +28,8 @@ function Demo({ title, description, props, children }: { title: string; descript
 
 export function Showcase() {
     return (
-        <main className="min-h-screen bg-neutral-950 text-neutral-100">
-            <div className="mx-auto max-w-3xl space-y-20 px-6 py-16">
+        <div>
+            <div className="space-y-20">
                 <header>
                     <h1 className="text-3xl font-bold">Carousel showcase</h1>
                     <p className="mt-2 text-neutral-400">
@@ -142,6 +142,6 @@ export function Showcase() {
                     <OffScreenDemo />
                 </Demo>
             </div>
-        </main>
+        </div>
     )
 }

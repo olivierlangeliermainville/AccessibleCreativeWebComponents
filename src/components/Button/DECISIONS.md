@@ -1,0 +1,13 @@
+- Headless like the rest of the library: no default styles
+- type="button" by default, so a button inside a form doesn't submit it by accident. Pass type="submit" when you want that
+- className, style and children can be functions of the state ({ disabled, loading, pressed }), so variants don't need extra props
+- The same state is on the element as data-disabled, data-loading and data-pressed, for plain CSS and Tailwind (data-[loading]:opacity-50)
+- Loading uses aria-disabled, never native disabled: the user usually just clicked it, and native disabled would drop their focus to the page
+- focusableWhenDisabled swaps disabled for aria-disabled, so the button stays in the tab order and can be explained (tooltip, helper text)
+- While inactive, clicks are swallowed with preventDefault, which also stops form submission
+- loadingLabel renders a visually hidden role="status" next to the button. It's always in the DOM, because live regions added at the same time as their text often aren't read
+- ToggleButton is a separate component that sets aria-pressed. Keep its label the same in both states
+- ToggleButton works controlled (pressed + onPressedChange) or uncontrolled (defaultPressed). preventDefault in onClick cancels the toggle
+- Development warning when the button has no accessible name (icon-only buttons)
+- forwardRef instead of ref-as-prop, because React 18 is still supported
+- No asChild or href: a link that navigates should be an <a>, styled with the same classes
