@@ -1,3 +1,5 @@
+// Easing curves. Framework-neutral, shared by the React and Vue builds.
+
 type SpringOptions = {
     bounce?: number // 0 = no overshoot, 0.3 = subtle, 0.5 = clearly bouncy (default 0.3)
     settle?: number // how small the wobble must be by the end of the ease (default 0.002)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { spring } from '../Helpers/Easings'
+import { spring } from '../Helpers/easings'
 import { Carousel } from './Carousel'
 import { useCarouselState, useCarouselFrame } from './public'
 
