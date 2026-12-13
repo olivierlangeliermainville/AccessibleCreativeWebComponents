@@ -24,14 +24,14 @@ function resolve(route: Route) {
     return { page: <NotFound /> }
 }
 
-const navLink = `rounded px-3 py-2 text-neutral-400 hover:text-white aria-[current=page]:text-white ${ring}`
+const navLink = `text-muted hover:text-white aria-[current=page]:text-white ${ring}`
 
 function Sidebar({ current, style }: { current: ComponentEntry; style?: string }) {
-    const item = `block rounded px-3 py-1.5 text-neutral-400 hover:bg-white/5 hover:text-neutral-100 aria-[current=page]:bg-white/10 aria-[current=page]:text-white ${ring}`
+    const item = `block py-0.5 text-muted hover:text-white aria-[current=page]:text-white ${ring}`
     return (
-        <nav aria-label="Components" className="border-b border-white/10 md:sticky md:top-0 md:max-h-screen md:w-60 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0">
-            <p className="px-6 pt-6 pb-3 text-xs font-semibold tracking-wider text-neutral-500 uppercase">Components</p>
-            <ul className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
+        <nav aria-label="Components" className="border-b border-white/10 md:sticky md:top-0 md:max-h-screen md:w-48 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0">
+            <p className="px-6 pt-6 pb-3 text-[11px] text-muted">Components</p>
+            <ul className="flex gap-4 overflow-x-auto px-6 pb-4 md:flex-col md:gap-0">
                 {components.map((component) => (
                     <li key={component.slug}>
                         <Link href={paths.component(component.slug)} current={component === current && !style} className={item}>
@@ -39,10 +39,10 @@ function Sidebar({ current, style }: { current: ComponentEntry; style?: string }
                         </Link>
                         {/* The open component lists its styles underneath */}
                         {component === current && (
-                            <ul className="hidden border-s border-white/10 ms-4 ps-2 md:block">
+                            <ul className="mb-1 hidden ps-3 md:block">
                                 {component.styles.map((s) => (
                                     <li key={s.slug}>
-                                        <Link href={paths.style(component.slug, s.slug)} current={s.slug === style} className={`${item} text-sm`}>
+                                        <Link href={paths.style(component.slug, s.slug)} current={s.slug === style} className={item}>
                                             {s.name}
                                         </Link>
                                     </li>
@@ -80,18 +80,18 @@ export function App() {
     }, [pathname])
 
     return (
-        <div className="flex min-h-screen flex-col bg-neutral-950 text-neutral-100">
+        <div className="flex min-h-screen flex-col bg-black text-neutral-400">
             {/* Hidden until focused; these classes only apply once it shows */}
-            <SkipLink href="#content" className="fixed top-2 left-2 z-50 rounded bg-white px-3 py-2 text-black">
+            <SkipLink href="#content" className="fixed top-2 left-2 z-50 bg-white px-3 py-1.5 text-black">
                 Skip to content
             </SkipLink>
 
-            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
-                <Link href={paths.home} className={`rounded font-semibold tracking-tight text-white ${ring}`}>
+            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-6 py-3">
+                <Link href={paths.home} className={`text-white ${ring}`}>
                     Accessible Creative Components
                 </Link>
                 <nav aria-label="Main">
-                    <ul className="flex flex-wrap gap-1 text-sm">
+                    <ul className="flex flex-wrap gap-5">
                         <li>
                             <Link href={paths.home} current={route.name === 'home'} className={navLink}>
                                 Components
@@ -118,7 +118,7 @@ export function App() {
                 </main>
             </div>
 
-            <footer className="border-t border-white/10 px-6 py-6 text-sm text-neutral-500">
+            <footer className="border-t border-white/10 px-6 py-4 text-[11px] text-muted">
                 @olilm/components · A temporary site while the library takes shape.
             </footer>
         </div>

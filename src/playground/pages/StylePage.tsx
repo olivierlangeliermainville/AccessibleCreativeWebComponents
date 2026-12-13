@@ -6,7 +6,7 @@ import type { StyleDef } from '../styles/types'
 import { KindBadge, PageTitle } from './shared'
 import { ring } from '../styles/types'
 
-const crumb = `text-neutral-400 underline-offset-4 hover:text-white hover:underline aria-[current=page]:text-white aria-[current=page]:no-underline ${ring}`
+const crumb = `text-muted underline-offset-4 hover:text-white hover:underline aria-[current=page]:text-white aria-[current=page]:no-underline ${ring}`
 
 export function StylePage({ component, style }: { component: ComponentEntry; style: StyleDef }) {
     const index = component.styles.indexOf(style)
@@ -14,8 +14,8 @@ export function StylePage({ component, style }: { component: ComponentEntry; sty
     const next = component.styles[index + 1]
 
     return (
-        <div className="mx-auto max-w-4xl px-6 py-12">
-            <Breadcrumb listClassName="flex flex-wrap items-center gap-2 text-sm [&>li]:flex [&>li]:items-center [&>li]:gap-2" separator={<span className="text-neutral-600">/</span>}>
+        <div className="mx-auto max-w-4xl px-6 py-10">
+            <Breadcrumb listClassName="flex flex-wrap items-center gap-2 text-[11px] [&>li]:flex [&>li]:items-center [&>li]:gap-2" separator={<span className="text-neutral-700">/</span>}>
                 <Breadcrumb.Item href={paths.home} className={crumb}>
                     Home
                 </Breadcrumb.Item>
@@ -32,20 +32,20 @@ export function StylePage({ component, style }: { component: ComponentEntry; sty
                     <PageTitle title={`${style.name} ${component.name}`}>{style.name}</PageTitle>
                     <KindBadge kind={style.kind} />
                 </div>
-                <p className="mt-1 text-neutral-500">{component.name} style</p>
-                <p className="mt-4 max-w-2xl text-lg text-neutral-300">{style.summary}</p>
+                <p className="text-[11px] text-muted">{component.name} style</p>
+                <p className="mt-3 max-w-xl">{style.summary}</p>
             </header>
 
-            <section aria-label="Demo" className="mt-10 rounded-2xl border border-white/10 bg-neutral-900/60 p-8 md:p-12">
+            <section aria-label="Demo" className="mt-8 border border-white/10 bg-neutral-950 p-8 md:p-12">
                 {/* Keyed so the demo starts fresh when you move between styles */}
                 <style.Demo key={`${component.slug}/${style.slug}`} />
             </section>
 
             <section aria-labelledby="technique-heading" className="mt-12">
-                <h2 id="technique-heading" className="text-2xl font-semibold text-white">
+                <h2 id="technique-heading" className="text-[11px] font-normal text-muted">
                     How it works
                 </h2>
-                <ul className="mt-4 list-disc space-y-2 ps-6 text-neutral-300">
+                <ul className="mt-3 max-w-xl list-disc space-y-1 ps-4 marker:text-neutral-700">
                     {style.technique.map((line) => (
                         <li key={line}>{line}</li>
                     ))}
@@ -53,22 +53,22 @@ export function StylePage({ component, style }: { component: ComponentEntry; sty
                 </ul>
             </section>
 
-            <nav aria-label={`${component.name} styles`} className="mt-16 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2">
+            <nav aria-label={`${component.name} styles`} className="mt-14 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
                 {prev ? (
-                    <Link href={paths.style(component.slug, prev.slug)} className={`rounded-xl border border-white/10 p-4 hover:border-white/30 ${ring}`}>
-                        <span className="block text-sm text-neutral-500">Previous style</span>
-                        <span className="font-medium text-white">← {prev.name}</span>
+                    <Link href={paths.style(component.slug, prev.slug)} className={`group ${ring}`}>
+                        <span className="block text-[11px] text-muted">Previous style</span>
+                        <span className="text-neutral-400 group-hover:text-white">← {prev.name}</span>
                     </Link>
                 ) : (
-                    <Link href={paths.component(component.slug)} className={`rounded-xl border border-white/10 p-4 hover:border-white/30 ${ring}`}>
-                        <span className="block text-sm text-neutral-500">Back to</span>
-                        <span className="font-medium text-white">← All {component.name} examples</span>
+                    <Link href={paths.component(component.slug)} className={`group ${ring}`}>
+                        <span className="block text-[11px] text-muted">Back to</span>
+                        <span className="text-neutral-400 group-hover:text-white">← All {component.name} examples</span>
                     </Link>
                 )}
                 {next && (
-                    <Link href={paths.style(component.slug, next.slug)} className={`rounded-xl border border-white/10 p-4 text-end hover:border-white/30 sm:col-start-2 ${ring}`}>
-                        <span className="block text-sm text-neutral-500">Next style</span>
-                        <span className="font-medium text-white">{next.name} →</span>
+                    <Link href={paths.style(component.slug, next.slug)} className={`group text-end sm:col-start-2 ${ring}`}>
+                        <span className="block text-[11px] text-muted">Next style</span>
+                        <span className="text-neutral-400 group-hover:text-white">{next.name} →</span>
                     </Link>
                 )}
             </nav>

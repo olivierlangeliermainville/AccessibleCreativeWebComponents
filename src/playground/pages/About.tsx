@@ -2,15 +2,15 @@ import { Link } from '../../components/Link'
 import { paths } from '../router'
 import { PageTitle } from './shared'
 
-const link = 'underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+const link = 'text-white underline decoration-neutral-600 underline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
 // Placeholder copy until the real about page is written
 export function About() {
     return (
-        <div className="mx-auto max-w-3xl px-6 py-16">
-            <p className="mb-4 inline-block rounded-full bg-amber-300/15 px-3 py-1 text-sm text-amber-200">Temporary page</p>
+        <div className="mx-auto max-w-xl px-6 py-14">
+            <p className="mb-2 text-[11px] text-muted">Temporary page</p>
             <PageTitle title="About" />
-            <div className="mt-8 space-y-6 text-lg leading-relaxed text-neutral-300">
+            <div className="mt-6 space-y-4">
                 <p>
                     Accessible Creative Components is a library of headless components for React and Vue. Each one follows a
                     pattern from the{' '}
@@ -24,8 +24,8 @@ export function About() {
                     are easy to get wrong (keyboard support, focus, ARIA states, live regions) and leave every pixel to you.
                 </p>
 
-                <h2 className="pt-4 text-2xl font-semibold text-white">How the site is organised</h2>
-                <ul className="list-disc space-y-2 ps-6">
+                <h2 className="pt-4 text-[11px] font-normal text-muted">How the site is organised</h2>
+                <ul className="list-disc space-y-1 ps-4 marker:text-neutral-700">
                     <li>
                         <Link href={paths.home} className={link}>
                             The home page
@@ -36,15 +36,15 @@ export function About() {
                     <li>Each style has its own page: a live demo, and a few notes on the technique and on what keeps it accessible.</li>
                 </ul>
 
-                <h2 className="pt-4 text-2xl font-semibold text-white">Principles</h2>
-                <ul className="list-disc space-y-2 ps-6">
+                <h2 className="pt-4 text-[11px] font-normal text-muted">Principles</h2>
+                <ul className="list-disc space-y-1 ps-4 marker:text-neutral-700">
                     <li>Native elements first: a button is a button, a link is a link, a checkbox is an input.</li>
                     <li>State is exposed as ARIA and data attributes, so any styling tool can use it.</li>
                     <li>Every animation respects reduced motion.</li>
                     <li>The same API in React and Vue.</li>
                 </ul>
 
-                <p className="text-neutral-400">
+                <p>
                     Using Vue? The{' '}
                     <a href="/vue.html" className={link}>
                         Vue playground

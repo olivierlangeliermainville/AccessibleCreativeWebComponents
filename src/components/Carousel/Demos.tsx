@@ -323,7 +323,7 @@ export function VelocityDemo() {
                             className={cardClass}
                             style={{
                                 background: cardColor(i + 1),
-                                transform: 'skewX(calc(var(--carousel-velocity, 0) * -8deg))',
+                                transform: 'skewX(calc(var(--carousel-velocity, 0) * 0.2 * -8deg))',
                                 scale: 'calc(1 - min(abs(var(--carousel-velocity, 0)), 4) * 0.04)',
                             }}
                         >
