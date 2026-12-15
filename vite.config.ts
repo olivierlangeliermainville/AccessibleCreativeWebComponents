@@ -1,11 +1,11 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import vue from '@vitejs/plugin-vue'
-import tailwindcss from '@tailwindcss/vite'
 
+// Only used by the tests: the package itself is built by tsup (tsup.config.ts).
+// The demo site lives in its own project, accessible-creative-components-site.
 export default defineConfig({
-  // React playground at /, Vue playground at /vue.html. plugin-vue only handles .vue files.
-  plugins: [react(), vue(), tailwindcss()],
+  plugins: [react(), vue()],
   test: {
     environment: 'jsdom',
     globals: true,
