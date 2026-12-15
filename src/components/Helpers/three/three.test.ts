@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
 import { BoxGeometry, Mesh, MeshBasicMaterial, Texture } from 'three'
-import { createThreeScene } from './three'
+import { createThreeScene, isWebGLAvailable } from './three'
 
 // jsdom has no WebGL, so the renderer is a fake that records what it is asked to do
 vi.mock('three', async (importOriginal) => {
@@ -136,5 +136,12 @@ describe('createThreeScene', () => {
         expect((three.renderer as unknown as FakeRenderer).dispose).toHaveBeenCalled()
         expect((three.renderer as unknown as FakeRenderer).loop).toBeNull()
         expect(box.querySelector('canvas')).toBeNull()
+    })
+})
+
+describe('isWebGLAvailable', () => {
+    it('is false when the browser gives no WebGL 2 context', () => {
+        // jsdom has no WebGL at all
+        expect(isWebGLAvailable()).toBe(false)
     })
 })

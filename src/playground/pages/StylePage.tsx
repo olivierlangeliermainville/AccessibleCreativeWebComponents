@@ -1,8 +1,11 @@
+import { useRef } from 'react'
 import { Breadcrumb } from '../../components/Breadcrumb'
 import { Link } from '../../components/Link'
 import type { ComponentEntry } from '../registry'
 import { paths } from '../router'
 import type { StyleDef } from '../styles/types'
+import { FullscreenButton } from './Fullscreen'
+import { useFullscreen } from './useFullscreen'
 import { KindBadge, PageTitle } from './shared'
 import { ring } from '../styles/types'
 
@@ -12,6 +15,8 @@ export function StylePage({ component, style }: { component: ComponentEntry; sty
     const index = component.styles.indexOf(style)
     const prev = component.styles[index - 1]
     const next = component.styles[index + 1]
+    const demo = useRef<HTMLElement>(null)
+    const fullscreen = useFullscreen(demo)
 
     return (
         <div className="mx-auto max-w-4xl px-6 py-10">
@@ -36,7 +41,14 @@ export function StylePage({ component, style }: { component: ComponentEntry; sty
                 <p className="mt-3 max-w-xl">{style.summary}</p>
             </header>
 
-            <section aria-label="Demo" className="mt-8 border border-white/10 bg-neutral-950 p-8 md:p-12">
+            {/* Full screen, it fills the screen and centres the demo. A demo can grow too, with group-data-[fullscreen]/demo:h-full */}
+            <section
+                ref={demo}
+                aria-label="Demo"
+                data-fullscreen={fullscreen || undefined}
+                className="group/demo relative mt-8 border border-white/10 bg-neutral-950 p-8 md:p-12 data-[fullscreen]:flex data-[fullscreen]:flex-col data-[fullscreen]:justify-center data-[fullscreen]:overflow-auto"
+            >
+                <FullscreenButton target={demo} active={fullscreen} className="absolute end-2 top-2 z-20" />
                 {/* Keyed so the demo starts fresh when you move between styles */}
                 <style.Demo key={`${component.slug}/${style.slug}`} />
             </section>

@@ -1,3 +1,5 @@
 export * from './three'
 export * from './load'
 export * from './instances'
+export * from './simplify'
+export * from './toon'

@@ -53,6 +53,15 @@ export type ThreeScene = {
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 
+/** Whether this browser can draw WebGL 2, which three.js needs. Check before createThreeScene to show a fallback instead. */
+export function isWebGLAvailable(): boolean {
+    try {
+        return typeof WebGL2RenderingContext !== 'undefined' && !!document.createElement('canvas').getContext('webgl2')
+    } catch {
+        return false
+    }
+}
+
 // Frees a material and every texture it holds
 function disposeMaterial(material: Material) {
     for (const value of Object.values(material)) {
