@@ -23,13 +23,25 @@
       "types": "./dist/vue.d.ts",
       "import": "./dist/vue.js",
       "require": "./dist/vue.cjs"
+    },
+    "./helpers": {
+      "types": "./dist/helpers.d.ts",
+      "import": "./dist/helpers.js",
+      "require": "./dist/helpers.cjs"
+    },
+    "./three": {
+      "types": "./dist/three.d.ts",
+      "import": "./dist/three.js",
+      "require": "./dist/three.cjs"
     }
   },
   "sideEffects": false,
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18",
-    "vue": ">=3.5"
+    "vue": ">=3.5",
+    "three": ">=0.160",
+    "meshoptimizer": ">=0.20"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -39,6 +51,12 @@
       "optional": true
     },
     "vue": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    },
+    "meshoptimizer": {
       "optional": true
     }
   },
