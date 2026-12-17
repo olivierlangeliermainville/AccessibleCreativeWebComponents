@@ -3,7 +3,7 @@ import { axe } from 'jest-axe'
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
 import { createSSRApp, h, nextTick, ref } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { Alert, announce } from './index'
+import { Alert, AlertClose, announce } from './index'
 import { resetAnnouncer } from '../../components/Alert/announce'
 
 beforeEach(() => {
@@ -61,5 +61,29 @@ describe('Alert (Vue)', () => {
         expect(delayed).toMatch(/role="alert"[^>]*><\/div>/)
         const now = await renderToString(createSSRApp({ render: () => h(Alert, { delayOnMount: false }, () => 'Now') }))
         expect(now).toContain('Now')
+    })
+})
+
+describe('Alert dismissal (Vue)', () => {
+    it('dismisses itself after dismissAfter and emits dismiss', async () => {
+        const onDismiss = vi.fn()
+        render({ render: () => h(Alert, { dismissAfter: 1000, onDismiss }, () => 'Saved') })
+        await tick(100)
+        await tick(1000)
+        await Promise.resolve()
+        await nextTick()
+        expect(onDismiss).toHaveBeenCalledWith('timeout')
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    })
+
+    it('dismisses with AlertClose and exposes data-state', async () => {
+        const onDismissStart = vi.fn()
+        render({ render: () => h(Alert, { onDismissStart }, () => ['Saved', h(AlertClose, null, () => 'Close')]) })
+        await tick(100)
+        const alert = screen.getByRole('alert')
+        expect(alert).toHaveAttribute('data-state', 'open')
+        screen.getByRole('button').click()
+        expect(onDismissStart).toHaveBeenCalledWith('close')
+        expect(alert).toHaveAttribute('data-dismiss-reason', 'close')
     })
 })

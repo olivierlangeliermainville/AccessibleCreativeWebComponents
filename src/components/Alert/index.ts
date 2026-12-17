@@ -1,4 +1,6 @@
-export { default as Alert } from './Alert'
+export { default as Alert, AlertClose } from './Alert'
+export { useAlertDismiss } from './context'
 export { announce } from './announce'
 export type { AlertProps } from './Alert'
 export type { AnnounceOptions, Politeness } from './announce'
+export type { DismissReason, SwipeDirection } from './dismiss'
